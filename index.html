@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จำลองข้อสอบสภาการพยาบาลมารดาและทารก</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #faf5ff; /* fuchsia-50 */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(147, 51, 234, 0.15);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #f3e8ff;
+            }
+        }
+        
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .selected-choice {
+            background-color: #f3e8ff !important; /* fuchsia-100 */
+            border-color: #9333ea !important; /* purple-600 */
+            color: #581c87 !important; /* fuchsia-900 */
+        }
+        .selected-choice-mark {
+            background-color: #9333ea !important; /* purple-600 */
+            border-color: #9333ea !important;
+            color: white !important;
+        }
+
+        .correct {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #064e3b !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+        .wrong-mark { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #e9d5ff; border-radius: 10px; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #faf5ff;
+            margin: 0 auto 1.5rem;
+            background-color: #faf5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(147, 51, 234, 0.08);
+        }
+        .copyright-text {
+            font-size: 11px;
+            color: #c084fc; /* purple-400 */
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <div id="quiz-header" class="hidden bg-purple-600 text-white px-6 py-4 shadow-md z-20 shrink-0">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-lg font-bold text-white">วิเคราะห์สภาฯ มารดาและทารก</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="bg-purple-500 text-[10px] px-2 py-0.5 rounded-full border border-purple-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-purple-700 px-3 py-1 rounded-full text-sm font-bold border border-purple-500 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">0</span>
+                </div>
+            </div>
+            <div class="w-full bg-purple-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-purple-200 h-full transition-all duration-300" style="width: 2.5%"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50 flex flex-col" id="content-area">
+            
+            <div id="start-screen" class="relative flex-1 flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="logo-container">
+                    <img id="main-logo" src="https://lh3.googleusercontent.com/pw/AP1GczOhXkW4oWwrsLnG0l496-ZmoL2P8kBT3KJ4xIbToTSMaA__Sz5x0L1x3mu0_ppAq74cXYnGlUO9KxYqKxh2YEstUaCZM1hoKHiUULQ6y2e7LvOQE1gyznDaU0Qptj5oSLdfbV7-FOWTpnbRUrpCeNrmMQ=w915-h915-s-no-gm?authuser=0" alt="Logo" class="w-full h-full object-cover" 
+                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/3844/3844621.png';">
+                </div>
+
+                <h2 class="text-xs font-bold text-purple-600 uppercase tracking-widest mb-1">Maternal & Newborn Nursing</h2>
+                <h1 class="text-2xl font-extrabold text-slate-800 mb-1 leading-tight tracking-tight">
+                    จำลองข้อสอบสภา<br>การพยาบาลมารดาและทารก
+                </h1>
+                <span class="text-purple-500 text-lg font-bold mb-2">(ครอบคลุม Test Blueprint)</span>
+                
+                <p class="text-slate-600 font-medium mb-8 text-lg mt-2">
+                    <span class="block text-purple-500 font-bold mb-1">(สุ่มโจทย์)</span>
+                    <span id="display-total-q">จำนวน 40 ข้อ</span>
+                </p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-purple-600 text-white font-bold rounded-2xl hover:bg-purple-700 transition-all shadow-xl shadow-purple-100 flex items-center justify-center gap-3 group mb-12">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+
+                <div class="mt-auto pb-4 flex flex-col items-center gap-2">
+                    <div class="bg-purple-50 px-6 py-2.5 rounded-full border border-purple-100 shadow-sm">
+                        <span class="text-sm font-bold text-purple-800 tracking-wide">การพยาบาลเม่นหนาม</span>
+                    </div>
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <div id="result-screen" class="hidden fade-in py-6 flex-1 flex flex-col text-center">
+                <div class="text-center mb-8">
+                    <div class="w-40 h-40 mx-auto mb-4 drop-shadow-md">
+                        <img id="result-image" src="" alt="Result" class="w-full h-full object-contain">
+                    </div>
+                    <h2 id="result-title" class="text-2xl font-bold text-slate-800 tracking-tight text-center">ส่งข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light text-center mt-1">สรุปผลการประเมินของคุณ</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-8 text-center">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-purple-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-blue-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">เวลาที่ใช้</span>
+                    </div>
+                </div>
+                <div class="bg-purple-50 border border-purple-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-purple-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-purple-700" id="result-percent">0%</span>
+                </div>
+                <div class="space-y-3 mb-10">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-purple-600 text-purple-600 font-bold rounded-xl hover:bg-purple-50 transition-colors shadow-sm border-2">ตรวจสอบเฉลยละเอียด</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 transition-all shadow-lg font-bold">กลับหน้าแรก</button>
+                </div>
+                <div class="mt-auto text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <div id="question-view" class="hidden flex-1 flex flex-col">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
+                    <span class="text-purple-600 font-bold text-xs block mb-2 uppercase tracking-widest tracking-tighter" id="question-mode-title">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in mb-6">
+                    <div id="explanation-content" class="text-slate-700 text-[14px] leading-relaxed"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-600 font-medium flex items-center justify-center gap-2 shadow-sm transition-colors hover:bg-slate-50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ย้อนกลับ
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center gap-2 shadow-md transition-all hover:bg-purple-700">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-4">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-xl text-sm text-slate-600 bg-white shadow-sm outline-none"></select>
+                </div>
+                
+                <div class="text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลข้อสอบวิชาการพยาบาลมารดาและทารก จำนวน 40 ข้อ
+        var allQuestions = [
+            {
+                id: 1,
+                q: "โรงพยาบาลระดับจังหวัดแห่งหนึ่งในรอบปีที่ผ่านมา มีรายงานทารกเกิดมีชีพ (Live births) จำนวน 10,000 ราย มีสตรีตั้งครรภ์เสียชีวิตจำนวน 5 ราย โดยมีสาเหตุดังนี้: ตกเลือดหลังคลอด (Postpartum hemorrhage) 2 ราย, น้ำคร่ำอุดกั้นหลอดเลือด (Amniotic fluid embolism) 1 ราย, ครรภ์นอกมดลูก (Ectopic pregnancy) 1 ราย และอุบัติเหตุทางรถยนต์ขณะตั้งครรภ์ 1 ราย อัตราส่วนมารดาตาย (Maternal Mortality Ratio: MMR) ของโรงพยาบาลแห่งนี้คือเท่าใด",
+                choices: [
+                    "20 ต่อทารกเกิดมีชีพ 100,000 คน",
+                    "40 ต่อทารกเกิดมีชีพ 100,000 คน",
+                    "50 ต่อทารกเกิดมีชีพ 100,000 คน",
+                    "5 ต่อทารกเกิดมีชีพ 1,000 คน"
+                ],
+                ans: 2,
+                correct_exp: "อัตราส่วนมารดาตาย (MMR) คิดจากจำนวนสตรีที่เสียชีวิตจากสาเหตุที่เกี่ยวข้องกับการตั้งครรภ์และการคลอด (ไม่นับอุบัติเหตุที่ไม่เกี่ยวข้อง) หารด้วยทารกเกิดมีชีพ คูณด้วย 100,000 ดังนั้น ในข้อนี้ผู้เสียชีวิตที่นับได้คือ 2+1+1=4 ราย (ตัดอุบัติเหตุออก 1 ราย) คำนวณได้ (4 / 10,000) x 100,000 = 40",
+                wrong_exp: "ข้อ ก. ผิดเพราะคำนวณจำนวนมารดาตายตกหล่น ข้อ ค. ผิดเพราะนำอุบัติเหตุมารวมด้วย ข้อ ง. ผิดทั้งตัวเลขและฐานประชากร (ปกติต้องเทียบต่อ 100,000)",
+                trick: "MMR = 'แม่ตายจากครรภ์ x แสน / ลูกรอด' (จำว่าฐานของมารดาตายคือ 1 แสนเสมอ) อุบัติเหตุ/ฆ่าตัวตาย ไม่นับ",
+                flip_trick: "ถ้าโจทย์ถาม 'อัตราตายปริกำเนิด (Perinatal Mortality Rate)' ฐานประชากรจะเป็น 1,000 (เด็กตายในครรภ์หลัง 28 wk + เด็กตายหลังคลอดใน 7 วัน / ทารกเกิดทั้งหมด)"
+            },
+            {
+                id: 2,
+                q: "หญิงวัยเจริญพันธุ์อายุ 28 ปี มารับคำปรึกษาเรื่องการคุมกำเนิดด้วยวิธีนับวันปลอดภัย (Calendar method) จากการซักประวัติรอบเดือน 6 เดือนย้อนหลังพบว่า รอบเดือนสั้นที่สุดคือ 26 วัน และยาวที่สุดคือ 32 วัน พยาบาลควรให้คำแนะนำเกี่ยวกับ 'ระยะเจริญพันธุ์ (Fertile period)' ที่ควรงดการมีเพศสัมพันธ์ตามข้อใดจึงจะถูกต้องที่สุด",
+                choices: [
+                    "งดมีเพศสัมพันธ์ตั้งแต่วันที่ 8 ถึงวันที่ 21 ของรอบเดือน",
+                    "งดมีเพศสัมพันธ์ตั้งแต่วันที่ 11 ถึงวันที่ 18 ของรอบเดือน",
+                    "มีเพศสัมพันธ์ได้อย่างปลอดภัยในวันที่ 1-7 และตั้งแต่ วันที่ 22 ของรอบเดือนเป็นต้นไป",
+                    "มีเพศสัมพันธ์ได้อย่างปลอดภัยในช่วง 7 วันก่อนรอบเดือนมา และ 7 วันหลังรอบเดือนหมด"
+                ],
+                ans: 3,
+                correct_exp: "สูตรการคำนวณ: วันแรกของระยะเจริญพันธุ์ = รอบเดือนที่สั้นที่สุด - 18 (26 - 18 = 8) / วันสุดท้ายของระยะเจริญพันธุ์ = รอบเดือนที่ยาวที่สุด - 11 (32 - 11 = 21) หมายความว่าระยะที่เสี่ยงตั้งครรภ์คือวันที่ 8-21 ดังนั้นระยะปลอดภัยคือ วันที่ 1-7 และตั้งแต่วันที่ 22 เป็นต้นไป",
+                wrong_exp: "ข้อ ก. ถูกในแง่ของระยะเจริญพันธุ์ แต่ข้อ ค. อธิบายระยะปลอดภัยได้ครอบคลุมคำถามการคุมกำเนิดมากกว่า ข้อ ข. คำนวณสลับสูตร ข้อ ง. คือสูตร 'หน้า 7 หลัง 7' ซึ่งใช้ได้เฉพาะคนที่รอบเดือนมาตรงเป๊ะ 28 วันทุกเดือนเท่านั้น",
+                trick: "สูตรนับวัน = 'สั้นลบสิบแปด ยาวลบสิบเอ็ด' (Short - 18 = First day, Long - 11 = Last day)",
+                flip_trick: "ถ้าโจทย์บอกประจำเดือนมาสม่ำเสมอ 28 วันตลอด 'สั้นและยาวคือ 28' (28-18=10, 28-11=17) ระยะอันตรายคือวันที่ 10-17"
+            },
+            {
+                id: 3,
+                q: "สตรีอายุ 38 ปี G3P2002 มีโรคประจำตัวเป็นความดันโลหิตสูง (Hypertension) ควบคุมอาการได้ไม่ดี ความดันโลหิตปัจจุบัน 160/100 mmHg ต้องการคุมกำเนิดหลังคลอด พยาบาลควรพิจารณาให้คำแนะนำการคุมกำเนิดชนิดใดเหมาะสมที่สุด",
+                choices: [
+                    "ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม (Combined oral contraceptives)",
+                    "แผ่นแปะคุมกำเนิด (Contraceptive patch)",
+                    "ห่วงอนามัยเคลือบสารทองแดง (Copper IUD)",
+                    "ยาฉีดคุมกำเนิดชนิด DMPA (Depot Medroxyprogesterone Acetate) ทุก 1 เดือน"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยมีภาวะความดันโลหิตสูงที่ควบคุมไม่ได้ (BP > 160/100) ข้อห้ามสัมบูรณ์ (Absolute contraindication) คือการใช้ฮอร์โมนเอสโตรเจน ดังนั้น Copper IUD ซึ่งไม่มีฮอร์โมนจึงปลอดภัยที่สุด",
+                wrong_exp: "ข้อ ก. และ ข. มีฮอร์โมนเอสโตรเจน ซึ่งจะทำให้ความดันโลหิตสูงขึ้นและเพิ่มความเสี่ยงหลอดเลือดอุดตัน ข้อ ง. ยาฉีดคุมกำเนิด DMPA เป็นฮอร์โมนเดี่ยว (Progestin) ฉีดทุก 3 เดือน (ไม่ใช่ 1 เดือน) และอาจส่งผลต่อน้ำหนักตัวและไขมันในเลือดได้",
+                trick: "ความดันสูง/ไมเกรนมีออร่า/มะเร็งเต้านม/ตับพัง = ห้าม เอสโตรเจน (Estrogen) เด็ดขาด หันไปพึ่ง Progestin-only หรือ ห่วงทองแดงแทน",
+                flip_trick: "หากโจทย์เปลี่ยนเป็น 'วัยรุ่นอายุ 16 ปี เปลี่ยนคู่นอนบ่อย' อันดับแรกคือ ถุงยางอนามัย (Condom) เพื่อป้องกัน STI ควบคู่กับวิธีอื่น"
+            },
+            {
+                id: 4,
+                q: "หญิงตั้งครรภ์อายุครรภ์ 6 สัปดาห์ มาฝากครรภ์ครั้งแรก มีประวัติสัมผัสผู้ป่วยหัดเยอรมัน (Rubella) เมื่อสัปดาห์ที่ผ่านมา จากความรู้เรื่องการเจริญเติบโตของทารกในครรภ์ การติดเชื้อในช่วงนี้จะส่งผลกระทบที่รุนแรงที่สุดต่อการสร้างอวัยวะใดของทารก",
+                choices: [
+                    "ระบบประสาทส่วนกลางและสมอง (Central Nervous System)",
+                    "ระบบหัวใจและหลอดเลือด รวมถึงการมองเห็นและการได้ยิน",
+                    "อวัยวะสืบพันธุ์ภายนอก (External genitalia)",
+                    "ระบบทางเดินอาหารและการดูดซึมสารอาหาร"
+                ],
+                ans: 2,
+                correct_exp: "อายุครรภ์ 3-8 สัปดาห์ เป็นระยะ Embryonic period ซึ่งมีการสร้างอวัยวะที่สำคัญ (Organogenesis) ไวรัสไข้หัดเยอรมันหากติดเชื้อในไตรมาสแรก จะทำให้เกิด Congenital Rubella Syndrome (CRS) ความพิการคลาสสิก 3 อย่างคือ หูหนวก (Deafness), ตาต้อกระจก (Cataracts), และหัวใจพิการแต่กำเนิด (PDA)",
+                wrong_exp: "ระบบประสาทส่วนกลาง (ข้อ ก) สร้างตลอดการตั้งครรภ์แต่หัดเยอรมันเด่นที่หัวใจ ตา หู มากกว่า ส่วนอวัยวะสืบพันธุ์ภายนอก (ข้อ ค) สร้างในช่วงสัปดาห์ที่ 9-12",
+                trick: "หัดเยอรมัน (Rubella) ในไตรมาสแรก = 'ตาขุ่น หูหนวก หัวใจรั่ว (PDA)'",
+                flip_trick: "ถ้าโจทย์ถามระยะใดทารกทนต่อสารก่อมะเร็ง/สารพิษได้ดีสุด คือ 'Pre-embryonic (0-2 สัปดาห์แรก)' มักเกิดปรากฏการณ์ All or none (ถ้าพังคือแท้ง ถ้าอยู่รอดคือปกติ)"
+            },
+            {
+                id: 5,
+                q: "สตรีตั้งครรภ์ครรภ์แรก (Primi gravida) มาฝากครรภ์วันที่ 19 มีนาคม 2567 แจ้งว่าจำวันแรกของประจำเดือนครั้งสุดท้าย (LMP) ได้แม่นยำคือวันที่ 25 กรกฎาคม 2566 ตามกฎของเนเกล (Naegele's rule) การคาดคะเนกำหนดคลอด (EDD) ของสตรีรายนี้คือวันที่เท่าใด",
+                choices: [
+                    "2 พฤษภาคม 2567",
+                    "2 เมษายน 2567",
+                    "5 เมษายน 2567",
+                    "28 เมษายน 2567"
+                ],
+                ans: 1,
+                correct_exp: "สูตร Naegele's rule: วันที่ +7, เดือน -3, ปี +1 (ถ้าเดือนตั้งแต่ ม.ค.-มี.ค. ให้ +9 เดือน ปีคงเดิม) LMP = 25 ก.ค. (7) 2566. วันที่: 25 + 7 = 32 (เมษายนมี 30 วัน ปัดเศษไปเดือนหน้า 2 วัน) เดือน: 7 - 3 = 4 (เมษายน) ปัดเศษวันมากลายเป็นเดือน 5 (พฤษภาคม) ตอบ วันที่ 2 พฤษภาคม 2567",
+                wrong_exp: "ข้ออื่นคำนวณบวกเลขวันในเดือนผิดพลาด ไม่ได้คำนึงถึงจำนวนวันในเดือนที่เชื่อมต่อกัน",
+                trick: "+7 วัน, -3 เดือน (หรือ +9 เดือน), +1 ปี (ระวัง! การบวก 7 วันถ้าเกินสิ้นเดือน ต้องทดเดือนขึ้นไป 1 เดือน)",
+                flip_trick: "โจทย์อาจให้คะเนอายุครรภ์ (GA) ปัจจุบันด้วย ให้นับจำนวนวันสะสมตั้งแต่ LMP จนถึงวันตรวจ แล้วหารด้วย 7 จะได้อายุครรภ์เป็นสัปดาห์"
+            },
+            {
+                id: 6,
+                q: "หญิงตั้งครรภ์อายุครรภ์ 12 สัปดาห์ มาฟังผลตรวจเลือดพบ VDRL Reactive 1:32, TPHA Reactive และผล Hb Typing ของมารดาคือ A2A ของบิดาคือ E Trait การพยาบาลอันดับแรกที่สำคัญที่สุดคือข้อใด",
+                choices: [
+                    "อธิบายให้มารดาทราบว่าทารกมีความเสี่ยงเป็นโรคธาลัสซีเมียชนิดรุนแรงและส่งปรึกษาเจาะน้ำคร่ำ",
+                    "ประสานแพทย์เพื่อให้มารดาได้รับการรักษาด้วย Benzathine Penicillin G ทันที",
+                    "แนะนำมารดางดการมีเพศสัมพันธ์จนกว่าผลเลือดธาลัสซีเมียจะปกติ",
+                    "เตรียมมารดาเพื่อรับการรักษาด้วยยา Erythromycin เนื่องจากปลอดภัยต่อทารกในครรภ์ที่สุด"
+                ],
+                ans: 2,
+                correct_exp: "ผลเลือด VDRL และ TPHA ที่เป็น Reactive บ่งบอกว่าผู้ป่วยติดเชื้อซิฟิลิส (Syphilis) ซึ่งสามารถผ่านรกไปทำให้เกิด Congenital syphilis ได้ ยาที่เป็น Gold standard และป้องกันการติดเชื้อสู่ทารกได้คือ Penicillin การรักษาซิฟิลิสจึงเป็น priority เร่งด่วน ส่วนผล Hb Typing มารดาเป็นพาหะ (A2A = Beta-thal trait) บิดาเป็นพาหะ (E Trait) ลูกมีโอกาสเป็น Beta-thal/HbE ซึ่งต้องดูแลต่อไปแต่ไม่เร่งด่วนเท่าซิฟิลิส",
+                wrong_exp: "ข้อ ก. ธาลัสซีเมียเป็นเรื่องที่ต้องให้คำปรึกษาต่อ แต่ไม่ใช่ Intervention เร่งด่วนแบบเฉียบพลันเท่ายาฆ่าเชื้อ ข้อ ค. ผิดบริบทอย่างสิ้นเชิง ข้อ ง. Erythromycin ไม่สามารถผ่านรกไปรักษาทารกได้ดีพอ ปัจจุบันแนะนำให้ Penicillin G แม้ผู้ป่วยจะแพ้ก็ต้องทำ Desensitization",
+                trick: "VDRL/RPR ผลบวก ยืนยันด้วย TPHA/FTA-ABS = ซิฟิลิส -> ยาตัวเลือกแรกและตัวเลือกเดียวคือ Penicillin",
+                flip_trick: "ถ้าโจทย์บอกผลเลือดแม่เป็น OF negative, DCIP positive (แปลว่าเป็นพาหะ E) พ่อ OF positive, DCIP negative (พาหะ Beta หรือ Alpha) ต้องตรวจ Hb typing ยืนยันเสมอ"
+            },
+            {
+                id: 7,
+                q: "สตรีตั้งครรภ์ครรภ์แรก อายุครรภ์ 36 สัปดาห์ มาตรวจครรภ์ตามนัด พยาบาลตรวจครรภ์ด้วยวิธี Leopold's maneuver ท่าที่ 2 พบแผ่นหลัง (Fetal back) อยู่ด้านขวาของมารดา ท่าที่ 3 พบส่วนนำนุ่ม หยุ่น ไม่กลมแข็ง คาดว่าทารกอยู่ในท่าใด และควรฟังเสียงหัวใจทารก (FHS) ที่ตำแหน่งใดจึงจะชัดเจนที่สุด",
+                choices: [
+                    "ท่า RSA ฟัง FHS ได้ชัดเจนที่ระดับเหนือสะดือมารดาด้านขวา (Right Upper Quadrant)",
+                    "ท่า ROA ฟัง FHS ได้ชัดเจนที่ระดับต่ำกว่าสะดือมารดาด้านขวา (Right Lower Quadrant)",
+                    "ท่า LSA ฟัง FHS ได้ชัดเจนที่ระดับเหนือสะดือมารดาด้านซ้าย (Left Upper Quadrant)",
+                    "ท่า LOA ฟัง FHS ได้ชัดเจนที่ระดับต่ำกว่าสะดือมารดาด้านซ้าย (Left Lower Quadrant)"
+                ],
+                ans: 1,
+                correct_exp: "ท่าที่ 2 (Umbilical grip) พบหลังอยู่ด้านขวา (Right) ท่าที่ 3 (Pawlik's grip) พบส่วนนำนุ่มหยุ่น แสดงว่าเป็น ก้น (Breech/Sacrum) ดังนั้นทารกอยู่ในท่า RSA (Right Sacrum Anterior) เมื่อส่วนนำเป็นก้น เสียงหัวใจทารก (FHS) จะฟังได้ชัดที่สุดในตำแหน่ง เหนือสะดือ (Upper quadrant) และอยู่ด้านเดียวกับหลังทารก คือ ด้านขวา",
+                wrong_exp: "ข้อ ข. และ ง. ส่วนนำเป็นศีรษะ (นุ่มหยุ่นคือไม่ใช่ศีรษะ) ข้อ ค. หลังทารกอยู่ด้านขวา ไม่ใช่ซ้าย",
+                trick: "หัวเป็นส่วนนำ (Cephalic) -> ฟัง FHS ต่ำกว่าสะดือ ก้นเป็นส่วนนำ (Breech) -> ฟัง FHS เหนือสะดือ หลังอยู่ด้านไหน (ท่าที่ 2) -> ฟัง FHS ด้านนั้น",
+                flip_trick: "ถ้าโจทย์บอกท่าที่ 1 คลำได้นุ่มหยุ่น (แสดงว่าก้นอยู่บน) ท่าที่ 3 คลำได้กลมแข็ง (ศีรษะอยู่ล่าง) แสดงว่าส่วนนำเป็นศีรษะ ต้องฟัง FHS ต่ำกว่าสะดือ"
+            },
+            {
+                id: 8,
+                q: "สตรีตั้งครรภ์อายุครรภ์ 20 สัปดาห์ ผลตรวจ Hct 30% แพทย์วินิจฉัยภาวะซีด (Anemia) และสั่งการรักษาด้วยยา Ferrous sulfate 1 tab oral tid pc พยาบาลควรให้คำแนะนำการรับประทานยานี้อย่างไรเพื่อให้ยาดูดซึมได้ดีที่สุดและเหมาะสมกับหญิงตั้งครรภ์",
+                choices: [
+                    "รับประทานยาพร้อมกับนมสดรสจืด เพื่อลดอาการระคายเคืองกระเพาะอาหาร",
+                    "รับประทานยาหลังอาหารทันทีพร้อมกับน้ำส้มคั้น เพื่อเพิ่มการดูดซึมธาตุเหล็ก",
+                    "รับประทานยาก่อนอาหาร 1 ชั่วโมงร่วมกับยาลดกรด (Antacid) เพื่อป้องกันอาการปวดท้อง",
+                    "รับประทานยาก่อนนอนพร้อมน้ำเปล่า เพื่อหลีกเลี่ยงอาการคลื่นไส้อาเจียนในช่วงกลางวัน"
+                ],
+                ans: 2,
+                correct_exp: "ยาธาตุเหล็ก (Ferrous sulfate) ดูดซึมได้ดีในสภาวะเป็นกรด การรับประทานร่วมกับน้ำผลไม้ที่มีวิตามินซี (เช่น น้ำส้ม) จะช่วยเพิ่มการดูดซึม แม้ตามทฤษฎีควรกินขณะท้องว่าง แต่แพทย์สั่งแบบ pc (หลังอาหาร) เพื่อลดผลข้างเคียงเรื่องระคายเคืองกระเพาะอาหาร การทานหลังอาหารทันทีพร้อมน้ำส้มจึงเป็นวิธีที่ประนีประนอมและถูกต้องตามแผนการรักษา",
+                wrong_exp: "ข้อ ก. แคลเซียมในนมจะขัดขวางการดูดซึมธาตุเหล็ก ข้อ ค. ยาลดกรดทำให้กระเพาะเป็นด่าง เหล็กดูดซึมไม่ได้ ข้อ ง. แม้จะช่วยลดคลื่นไส้ได้จริงในบางราย แต่การทานหลังอาหารตามที่แพทย์สั่ง (tid pc) พร้อมวิตามินซีคือคำตอบที่ดีที่สุดด้านการดูดซึม",
+                trick: "ยาบำรุงเลือด (ธาตุเหล็ก) 'รักกรด (วิตามินซี) เกลียดด่าง (ยาลดกรด) และหนีแคลเซียม (นม)'",
+                flip_trick: "ถ้าโจทย์ถามผลข้างเคียงที่ต้องเตือนผู้ป่วย ให้ตอบ 'อุจจาระจะมีสีดำ' ซึ่งเป็นเรื่องปกติ ไม่ต้องตกใจ"
+            },
+            {
+                id: 9,
+                q: "สตรีตั้งครรภ์อายุครรภ์ 24 สัปดาห์ สอบถามพยาบาลเกี่ยวกับการกระตุ้นพัฒนาการทารกในครรภ์ พยาบาลควรให้คำแนะนำที่เหมาะสมตามหลักการพยาบาลมารดาและทารกตามข้อใด",
+                choices: [
+                    "แนะนำให้ใช้ไฟฉายส่องผ่านหน้าท้องมารดาเพื่อกระตุ้นการมองเห็นของทารกได้ตั้งแต่ตอนนี้",
+                    "แนะนำให้มารดาลูบหน้าท้องเป็นวงกลมเบาๆ เพื่อส่งเสริมความผูกพันและกระตุ้นประสาทสัมผัส",
+                    "แนะนำให้เปิดเพลงคลาสสิกแนบชิดกับหน้าท้องมารดาตลอดเวลานอนหลับ",
+                    "แจ้งมารดาว่ายังไม่ควรทำการกระตุ้นใดๆ จนกว่าอายุครรภ์จะถึง 32 สัปดาห์"
+                ],
+                ans: 2,
+                correct_exp: "การลูบหน้าท้อง (Tactile stimulation) สามารถทำได้ตั้งแต่ไตรมาสที่ 2 เป็นต้นไป เป็นการกระตุ้นระบบประสาทสัมผัสของทารกและสร้างสัมพันธภาพ (Bonding) ระหว่างมารดาและทารก",
+                wrong_exp: "ข้อ ก. การมองเห็น (Visual) ทารกจะเริ่มลืมตาและรับรู้แสงสว่างได้ดีในช่วงอายุครรภ์ประมาณ 28 สัปดาห์ขึ้นไป ข้อ ค. การเปิดเพลงกระตุ้นการได้ยินทำได้ (เริ่มได้ยินช่วง 20-24 wk) แต่ไม่ควรเอาลำโพงมาแนบชิดหน้าท้องและเปิดตลอดเวลา เพราะอาจทำให้ทารกตกใจหรือเกิดมลภาวะทางเสียง ข้อ ง. ผิดเพราะสามารถกระตุ้นได้ตั้งแต่ไตรมาส 2",
+                trick: "การได้ยินเริ่ม 24 wk, การมองเห็น(ลืมตา)เริ่ม 28 wk ส่วนการลูบท้องทำได้เลย",
+                flip_trick: "ถ้าโจทย์ถามการส่งเสริมความผูกพันบิดามารดาทารก (Maternal-fetal attachment) ที่ดีที่สุดในระยะตั้งครรภ์ คือการพูดคุยกับลูก และให้บิดามีส่วนร่วมในการสัมผัสหน้าท้อง"
+            },
+            {
+                id: 10,
+                q: "สตรีตั้งครรภ์อายุครรภ์ 34 สัปดาห์ มาตรวจครรภ์ที่คลินิก ขณะนอนหงายราบบนเตียงตรวจเพื่อรอรับการตรวจหน้าท้อง มารดามีอาการหน้ามืด หายใจไม่ออก เหงื่อออก ตัวเย็น และชีพจรเบาเร็ว การพยาบาลอันดับแรกที่ต้องรีบปฏิบัติคือข้อใด",
+                choices: [
+                    "จัดให้มารดานอนศีรษะต่ำ (Trendelenburg position) เพื่อเพิ่มเลือดไปเลี้ยงสมอง",
+                    "ให้ออกซิเจนทาง Cannula 3 ลิตร/นาที ทันที",
+                    "จัดให้มารดานอนตะแคงซ้าย (Left lateral decubitus position)",
+                    "รายงานแพทย์เพื่อเตรียมประเมินภาวะรกลอกตัวก่อนกำหนด (Abruptio placentae)"
+                ],
+                ans: 3,
+                correct_exp: "อาการดังกล่าวคือภาวะ Supine Hypotensive Syndrome เกิดจากการที่มดลูกที่ขนาดใหญ่ในไตรมาสที่ 3 ไปกดทับหลอดเลือดดำใหญ่ (Inferior Vena Cava) เมื่อนอนหงาย ทำให้เลือดกลับเข้าสู่หัวใจลดลง Cardiac output ลดลง เลือดไปเลี้ยงสมองลดลง จึงเกิดอาการหน้ามืด การพยาบาลที่แก้ไขสาเหตุได้ทันทีและดีที่สุดคือ การให้ตะแคงซ้าย เพื่อให้มดลูกเอียงออกจากหลอดเลือดดำใหญ่ เลือดจะไหลเวียนกลับหัวใจได้ดีขึ้น",
+                wrong_exp: "ข้อ ก. การนอนศีรษะต่ำไม่ได้แก้ปัญหาการกดทับของมดลูก และยิ่งทำให้หายใจลำบาก ข้อ ข. การให้ออกซิเจนเป็นการรักษาปลายเหตุ ต้องแก้ที่ท่าทางก่อน ข้อ ง. อาการนี้ไม่ได้บ่งชี้ถึงรกลอกตัว (ซึ่งต้องมีอาการปวดท้องรุนแรง มดลูกแข็งเกร็ง)",
+                trick: "คนท้องแก่ + นอนหงาย + หน้ามืดความดันตก = Supine hypotension -> แก้โดย ตะแคงซ้าย (Left lateral)",
+                flip_trick: "ถ้ามารดาต้องได้รับการทำ CPR (ช่วยฟื้นคืนชีพ) ขณะตั้งครรภ์แก่ ห้ามนอนหงายราบตรงๆ ต้องเอียงมดลูกไปทางซ้าย (Manual uterine displacement) หรือหนุนตะโพกขวาขึ้น 15-30 องศาก่อนทำการกดหน้าอก"
+            },
+            {
+                id: 11,
+                q: "ผู้คลอดครรภ์แรก (Primigravida) อายุครรภ์ 39 สัปดาห์ ปากมดลูกเปิด (Cervical dilatation) 8 เซนติเมตร, Effacement 100%, Station 0 ทารกอยู่ในท่า LOA (Left Occiput Anterior) เมื่อศีรษะทารกเคลื่อนต่ำลงมาถึง Station +1 หรือ +2 กลไกการคลอด (Mechanism of labor) ในข้อใดจะเกิดขึ้นเป็นลำดับต่อไปเพื่อเตรียมพร้อมสำหรับการคลอดศีรษะ และพยาบาลควรประเมินสิ่งใดควบคู่กัน",
+                choices: [
+                    "การก้มศีรษะ (Flexion); ประเมินเสียงหัวใจทารก (FHS)",
+                    "การหมุนศีรษะภายในช่องเชิงกราน (Internal rotation); ประเมินการหมุนของรอยประสานแสกกลาง (Sagittal suture) ให้อยู่ในแนวหน้า-หลัง (Anteroposterior diameter)",
+                    "การเงยศีรษะ (Extension); ประเมินการฉีกขาดของฝีเย็บและเตรียมทำคลอดศีรษะทารก",
+                    "การหมุนศีรษะภายนอก (External rotation); ประเมินการหดรัดตัวของมดลูก"
+                ],
+                ans: 2,
+                correct_exp: "เมื่อทารกส่วนนำลงมาถึง Station 0 (ระดับ Ischial spine) คือเกิด Engagement แล้ว จากนั้นจะเกิด Descent และ Flexion ตามมา เมื่อศีรษะทารกเคลื่อนต่ำลงไปแตะกล้ามเนื้ออุ้งเชิงกราน (Pelvic floor) ที่ระดับ Station +1 หรือ +2 กล้ามเนื้อจะบังคับให้เกิดกลไก Internal rotation คือการหมุนศีรษะภายในเพื่อให้รอยแสกกลาง (Sagittal suture) หมุนจากแนวเฉียง (Oblique) มาอยู่ในแนวหน้า-หลัง (AP diameter) เพื่อให้ส่วนที่แคบที่สุดผ่านช่องคลอดออกไปได้",
+                wrong_exp: "ข้อ ก. Flexion เกิดขึ้นพร้อมกับการเคลื่อนต่ำ (Descent) ก่อนหน้าแล้ว ข้อ ค. Extension จะเกิดเมื่อศีรษะผ่านพ้นใต้กระดูกหัวเหน่า (Station +3 ถึง +4 ขึ้นไป) ข้อ ง. External rotation เกิดขึ้นหลังจากศีรษะคลอดออกมาแล้ว",
+                trick: "ลำดับกลไกการคลอด EDF-IEEE = Engagement -> Descent -> Flexion -> Internal rotation (เกิดที่ช่องแคบ/pelvic floor) -> Extension (เงยหัวออก) -> Restitution (คลายเกลียวคอ) -> External rotation (หมุนไหล่) -> Expulsion (คลอดตัว)",
+                flip_trick: "ถ้าโจทย์ถามว่าทารกท่า LOA ต้องหมุน Internal rotation กี่องศา คำตอบคือ 'หมุน 45 องศา' (หมุนมาข้างหน้า) แต่ถ้าเป็นท่า LOP ต้องหมุนถึง '135 องศา' ซึ่งจะทำให้คลอดช้าและปวดหลังมาก"
+            },
+            {
+                id: 12,
+                q: "ผู้คลอดครรภ์ที่ 2 (Multigravida) อายุครรภ์ 40 สัปดาห์ ปากมดลูกเปิด 3 เซนติเมตร (Latent phase) บ่นปวดร้าวบริเวณกระเบนเหน็บและบั้นเอว (Severe backache) อย่างมากเมื่อมดลูกหดรัดตัว ตรวจพบทารกอยู่ในท่า ROP (Right Occiput Posterior) การพยาบาลเพื่อบรรเทาความเจ็บปวดโดยไม่ใช้ยา ในข้อใดเหมาะสมและช่วยส่งเสริมความก้าวหน้าของการคลอดได้ดีที่สุด",
+                choices: [
+                    "แนะนำให้หายใจแบบตื้นเร็ว (Pant-blow breathing) เพื่อเบี่ยงเบนความสนใจ",
+                    "นวดลูบหน้าท้องเบาๆ (Effleurage) และจัดให้นอนหงายศีรษะสูง",
+                    "นวดกดจุดบริเวณกระเบนเหน็บ (Sacral pressure) และจัดให้ผู้คลอดอยู่ในท่าคุกเข่าโน้มตัวไปข้างหน้า (Hands and knees position)",
+                    "ประคบเย็นบริเวณหัวเหน่า และกระตุ้นให้ผู้คลอดเบ่งลมเบาๆ เมื่อมดลูกหดรัดตัว"
+                ],
+                ans: 3,
+                correct_exp: "ทารกท่า Posterior (OP) ท้ายทอยทารกจะกดทับกระดูก Sacrum ของมารดา ทำให้ปวดหลัง/กระเบนเหน็บรุนแรง การทำ Sacral pressure จะช่วยต้านแรงกดทับบรรเทาปวดได้ตรงจุด และท่า Hands and knees (ท่าแมว) จะอาศัยแรงโน้มถ่วงช่วยดึงตัวทารกให้ตกลงมาข้างหน้า ช่วยให้ทารกหมุนจากท่า OP เป็น OA ได้ง่ายขึ้น ซึ่งเป็นการส่งเสริมความก้าวหน้าของการคลอด",
+                wrong_exp: "ข้อ ก. การหายใจตื้นเร็วใช้ในระยะ Transition (ปากมดลูกใกล้เปิดหมด) เพื่อป้องกันการเบ่งก่อนกำหนด ข้อ ข. ท่านอนหงายยิ่งทำให้ทารกกดทับกระเบนเหน็บมากขึ้น ข้อ ง. ห้ามเบ่งเด็ดขาดในระยะที่ปากมดลูกยังเปิดไม่หมด (3 cm) เพราะจะทำให้ปากมดลูกบวมและฉีกขาดได้",
+                trick: "ลูกท่า OP (หงายหน้า) = 'แม่ปวดหลังหนักมาก' -> แก้โดย 'กด Sacrum + ให้นอนตะแคงหรือท่าคุกเข่า (Hands and knees)'",
+                flip_trick: "หากโจทย์ถามถึงการลูบหน้าท้อง (Effleurage) จะได้ผลดีที่สุดในระยะ 'Latent phase' ที่มดลูกยังหดรัดตัวไม่แรงมาก"
+            },
+            {
+                id: 13,
+                q: "หญิงตั้งครรภ์ครรภ์แรก (Primigravida) อยู่ในระยะ Active phase ปากมดลูกเปิด 6 เซนติเมตร Station -1 ผู้คลอดกระสับกระส่าย ปวดท้องมาก มดลูกหดรัดตัว (Uterine contraction) ไม่สม่ำเสมอ พยาบาลคลำพบก้อนกลมเหนือหัวเหน่า (Full bladder) การพยาบาลอันดับแรกที่สำคัญที่สุดคือข้อใด",
+                choices: [
+                    "รายงานแพทย์เพื่อพิจารณาเจาะถุงน้ำคร่ำ (Artificial Rupture of Membranes: AROM) เพื่อเร่งคลอด",
+                    "ดูแลสวนปัสสาวะทิ้ง (Straight catheterization) ทันทีเพื่อป้องกันกระเพาะปัสสาวะแตก",
+                    "กระตุ้นและช่วยเหลือให้ผู้คลอดขับถ่ายปัสสาวะบนหม้อนอน (Bedpan) หรือในห้องน้ำ",
+                    "ฉีดยาแก้ปวด Pethidine ตามแผนการรักษาเพื่อให้ผู้คลอดได้พักผ่อน"
+                ],
+                ans: 3,
+                correct_exp: "กระเพาะปัสสาวะที่โป่งตึง (Full bladder) จะไปขัดขวางการเคลื่อนต่ำของส่วนนำทารก (Station ขยับไม่ได้) และทำให้มดลูกหดรัดตัวผิดปกติ การพยาบาลแบบ Non-invasive ต้องมาก่อนเสมอ คือกระตุ้นให้ผู้คลอดปัสสาวะเองก่อน หากไม่สามารถปัสสาวะได้เองจึงค่อยพิจารณาสวนปัสสาวะ",
+                wrong_exp: "ข้อ ก. ไม่ใช่การแก้ปัญหาที่ตรงจุด ข้อ ข. การสวนปัสสาวะเป็น Invasive procedure ควรทำเมื่อจำเป็นหรือเมื่อผู้ป่วยถ่ายเองไม่ได้แล้วเท่านั้น ข้อ ง. การฉีดยาแก้ปวดไม่ได้แก้ปัญหา Full bladder และอาจยิ่งทำให้กล้ามเนื้อหูรูดคลายตัวยากขึ้น",
+                trick: "มดลูกหดรัดตัวไม่ดี + คลำได้ก้อนหน้าหัวเหน่า = กระเพาะปัสสาวะเต็ม -> ขัดขวางลูกลงเชิงกราน -> ให้ฉี่เองก่อน เสมอ!",
+                flip_trick: "ถ้าโจทย์บอกว่าผู้คลอดปวดเบ่งมาก ปากมดลูกเปิดหมดแล้ว (10 cm) ทารกกำลังจะคลอด แต่มี Full bladder กรณีนี้ลุกไปห้องน้ำไม่ได้แล้ว ต้อง 'สวนปัสสาวะทิ้ง (Straight cath)' ทันทีเพื่อเตรียมพื้นที่ให้ทารกคลอด"
+            },
+            {
+                id: 14,
+                q: "มารดาหลังคลอดครรภ์ที่ 3 (Multipara) คลอดบุตรทางช่องคลอดได้ 48 ชั่วโมง (2 วัน) ขณะพยาบาลตรวจร่างกาย (Postpartum assessment) ข้อใดคือผลการประเมินทางสรีรวิทยาของมดลูกและน้ำคาวปลาที่ปกติตามระยะเวลา (Physiological change)",
+                choices: [
+                    "ระดับยอดมดลูกอยู่ต่ำกว่าสะดือ 2 นิ้วมือ (2 FB below umbilicus) น้ำคาวปลาสีแดงสด (Lochia rubra)",
+                    "ระดับยอดมดลูกอยู่ที่ระดับสะดือพอดี (At umbilicus) น้ำคาวปลาสีจางลง (Lochia serosa)",
+                    "ระดับยอดมดลูกอยู่ต่ำกว่าสะดือ 2 นิ้วมือ น้ำคาวปลาสีขาวเหลือง (Lochia alba)",
+                    "คลำยอดมดลูกไม่ได้ทางหน้าท้อง น้ำคาวปลาสีแดงสดปนลิ่มเลือดขนาดใหญ่"
+                ],
+                ans: 1,
+                correct_exp: "หลังคลอดทันที ยอดมดลูกจะอยู่ระดับสะดือ จากนั้นมดลูกจะหดรัดตัวเล็กลง (Involution) วันละประมาณ 1-2 นิ้วมือ (Fingerbreadth: FB) หรือ 1 เซนติเมตร ดังนั้นหลังคลอด 2 วัน ยอดมดลูกควรอยู่ต่ำกว่าสะดือ 2 FB และน้ำคาวปลาในช่วง 1-3 วันแรก จะมีสีแดงสด เรียกว่า Lochia rubra",
+                wrong_exp: "ข้อ ข. มดลูกหดตัวช้าไป และ Lochia serosa (สีชมพูจาง) จะพบช่วงวันที่ 4-10 ข้อ ค. Lochia alba (สีขาวเหลือง) จะพบหลังวันที่ 10 เป็นต้นไป ข้อ ง. คลำมดลูกไม่พบทางหน้าท้องจะเกิดช่วงวันที่ 10-14 ส่วนการมีลิ่มเลือดขนาดใหญ่ผิดปกติ บ่งบอกถึงภาวะตกเลือด",
+                trick: "มดลูกลดวันละนิ้ว (1 cm/day) คลำไม่ได้ตอน 2 สัปดาห์ / น้ำคาวปลา: Rubra (แดง, วัน 1-3) -> Serosa (ชมพูน้ำตาล, วัน 4-10) -> Alba (ขาวเหลือง, วัน 10-21)",
+                flip_trick: "หากโจทย์บอกว่า วันที่ 7 น้ำคาวปลากลับมามีสีแดงสดอีกครั้ง ถือว่า 'ผิดปกติ' (Secondary Postpartum Hemorrhage) สาเหตุมักเกิดจากเศษรกค้าง (Retained placenta) ต้องรีบรายงานแพทย์"
+            },
+            {
+                id: 15,
+                q: "มารดาหลังคลอดครรภ์แรก คลอดบุตรได้ 4 วัน มีอาการร้องไห้ง่าย (Crying easily) หงุดหงิด อ่อนเพลีย บ่นว่ากลัวจะเลี้ยงลูกได้ไม่ดีและกังวลรูปร่างตนเอง แต่ยังสามารถให้นมบุตรและดูแลทำความสะอาดทารกได้ การวิเคราะห์ภาวะของมารดาและการพยาบาลที่เหมาะสมที่สุดคือข้อใด",
+                choices: [
+                    "ภาวะซึมเศร้าหลังคลอด (Postpartum depression) ต้องแยกมารดาออกจากทารกและส่งปรึกษาจิตแพทย์ด่วน",
+                    "ภาวะ Postpartum psychosis ต้องเฝ้าระวังพฤติกรรมทำร้ายบุตรอย่างใกล้ชิดและให้ยาระงับประสาท",
+                    "ภาวะ Postpartum blues ควรให้การสนับสนุนด้านจิตใจ รับฟังอย่างเข้าใจ และอธิบายว่าเป็นภาวะที่สามารถเกิดขึ้นได้และจะหายไปเอง",
+                    "การปรับตัวในระยะ Letting-go phase ควรส่งเสริมให้ออกกำลังกายอย่างหนักเพื่อลดความกังวลเรื่องรูปร่าง"
+                ],
+                ans: 3,
+                correct_exp: "อาการร้องไห้ง่าย อารมณ์แปรปรวน แต่ยังดูแลลูกได้ เกิดในช่วง 3-7 วันแรกหลังคลอด เป็นลักษณะคลาสสิกของ Postpartum blues (หรือ Maternity blues) ซึ่งเกิดจากการเปลี่ยนแปลงฮอร์โมนกะทันหัน อ่อนเพลีย และกังวลบทบาทใหม่ ภาวะนี้หายเองได้ใน 1-2 สัปดาห์ การพยาบาลที่ดีที่สุดคือการให้กำลังใจ (Reassurance) และรับฟัง",
+                wrong_exp: "ข้อ ก. Depression จะมีอาการรุนแรงกว่า เศร้าลึก ไม่สนใจดูแลทารก มักเกิดหลังสัปดาห์ที่ 2 เป็นต้นไป ข้อ ข. Psychosis คือโรคจิตหลังคลอด จะมีอาการหูแว่ว ประสาทหลอน อยากฆ่าลูก ข้อ ง. ระยะนี้มารดาอยู่ในช่วง Taking-hold phase (เน้นการเรียนรู้ดูแลทารก) ไม่ใช่ Letting-go และไม่ควรรีบออกกำลังกายหนัก",
+                trick: "Blues = 3 วัน - 2 สัปดาห์ (ร้องให้ง่าย นอยด์ หายเองได้) Depression = นานเกิน 2 สัปดาห์ (เศร้าลึก ทิ้งลูก) Psychosis = หูแว่ว ประสาทหลอน ฆ่าลูก (ต้องแยกแม่ลูกทันที!)",
+                flip_trick: "โรคซึมเศร้าหลังคลอด (PPD) มักมีปัจจัยเสี่ยงสูงสุดคือ 'เคยมีประวัติเป็นโรคซึมเศร้ามาก่อนตั้งครรภ์'"
+            },
+            {
+                id: 16,
+                q: "มารดาหลังคลอดครรภ์ที่ 4 (Multipara) คลอดบุตรได้ 1 วัน บ่นปวดเกร็งบริเวณหน้าท้องส่วนล่างอย่างมาก (Severe lower abdominal pain) โดยเฉพาะเวลาที่ให้บุตรดูดนม ตรวจหน้าท้องพบยอดมดลูกหดรัดตัวกลมแข็งอยู่ระดับสะดือ พยาบาลควรให้คำแนะนำและการดูแลอันดับแรกอย่างไร",
+                choices: [
+                    "อธิบายว่าเป็นอาการปวดมดลูก (After pain) ซึ่งเกิดจากการหดรัดตัวของมดลูก แนะนำให้กระเพาะปัสสาวะว่าง และให้ยาแก้ปวดตามแผนการรักษา",
+                    "รายงานแพทย์ด่วน เนื่องจากเป็นอาการแสดงของมดลูกอักเสบติดเชื้อ (Endometritis) และเตรียมเจาะเลือดส่งเพาะเชื้อ",
+                    "แนะนำให้มารดางดให้นมบุตรชั่วคราวและบีบน้ำนมทิ้งจนกว่าอาการปวดเกร็งหน้าท้องจะทุเลาลง",
+                    "คลึงยอดมดลูกอย่างแรง (Vigorous massage) เพื่อขับก้อนเลือดที่ค้างอยู่ในโพรงมดลูกออกให้หมด"
+                ],
+                ans: 1,
+                correct_exp: "อาการปวดมดลูก (After pain) พบบ่อยในครรภ์หลังๆ (Multipara) หรือครรภ์แฝด เพราะกล้ามเนื้อมดลูกยืดขยายมาก จึงต้องหดรัดตัวแรงขึ้นเพื่อกลับสู่สภาพเดิม การให้ลูกดูดนมจะกระตุ้นฮอร์โมน Oxytocin ซึ่งยิ่งทำให้มดลูกหดตัวและปวดมากขึ้น ถือเป็นภาวะปกติทางสรีรวิทยา พยาบาลควรให้ความรู้ ให้ขับถ่ายปัสสาวะ (เพื่อไม่ให้กระเพาะปัสสาวะไปเบียดมดลูก) และสามารถให้ยา Paracetamol บรรเทาปวดได้ก่อนให้นม",
+                wrong_exp: "ข้อ ข. ติดเชื้อในโพรงมดลูกต้องมีไข้สูง น้ำคาวปลามีกลิ่นเหม็น มดลูกกดเจ็บ (Tenderness) นอกเหนือเวลามดลูกหดตัว ข้อ ค. งดให้นมเป็นวิธีที่ผิด เพราะการดูดนมช่วยป้องกันตกเลือด ข้อ ง. มดลูกหดรัดตัวกลมแข็งดีอยู่แล้ว ไม่จำเป็นต้องคลึงแรงๆ จะยิ่งทำให้เจ็บ",
+                trick: "After pain = ปวดมากในคนท้องหลายรอบ (Multipara) หรือมดลูกขยายมาก (แฝด/น้ำคร่ำเยอะ) ยิ่งลูกดูดยิ่งปวด (Oxytocin หลั่ง) -> กินยาแก้ปวดก่อนให้นมครึ่งชั่วโมงได้",
+                flip_trick: "ถ้าโจทย์บอกครรภ์แรกปวดมดลูกมาก ให้สงสัยว่าอาจมีเศษรกค้าง หรือกระเพาะปัสสาวะเต็ม"
+            },
+            {
+                id: 17,
+                q: "พยาบาลกำลังให้คำแนะนำก่อนกลับบ้าน (Discharge teaching) แก่มารดาหลังคลอดปกติที่มีแผลฝีเย็บ (Episiotomy) คำแนะนำเกี่ยวกับการส่งเสริมสุขภาพและการสังเกตอาการผิดปกติในข้อใดที่พยาบาลอธิบายได้ถูกต้องที่สุด",
+                choices: [
+                    "สามารถมีเพศสัมพันธ์ได้ทันทีหลังคลอด 2 สัปดาห์ หากน้ำคาวปลาหมดและมารดามีความพร้อม",
+                    "แนะนำให้รับประทานอาหารที่มีกากใยสูง และทำความสะอาดบริเวณอวัยวะสืบพันธุ์จากหน้าไปหลัง (Front to back) ทุกครั้งหลังขับถ่าย",
+                    "หากมีไข้ต่ำๆ 37.8 องศาเซลเซียส ในช่วง 24 ชั่วโมงแรกหลังคลอด (Reactionary fever) ให้รีบกลับมาโรงพยาบาลทันทีเพราะติดเชื้อรุนแรง",
+                    "แนะนำให้ออกกำลังกายลดหน้าท้องอย่างหนัก (Vigorous exercise) ได้ทันทีในสัปดาห์แรกเพื่อกระตุ้นการหดรัดตัวของมดลูก"
+                ],
+                ans: 2,
+                correct_exp: "การดูแลความสะอาดอวัยวะสืบพันธุ์และแผลฝีเย็บ ต้องล้างและเช็ดจากหน้าไปหลังเสมอเพื่อป้องกันแบคทีเรียจากทวารหนัก (E. coli) เข้าสู่ช่องคลอดและทางเดินปัสสาวะ การทานอาหารกากใยสูงช่วยป้องกันท้องผูก ไม่ให้แผลฝีเย็บตึงหรือปริแตกเวลาเบ่ง",
+                wrong_exp: "ข้อ ก. การมีเพศสัมพันธ์ควรงดอย่างน้อย 4-6 สัปดาห์ เพื่อให้แผลฝีเย็บหายสนิทและมดลูกเข้าอู่ ข้อ ค. Reactionary fever (ไข้ไม่เกิน 38.0°C ใน 24 ชั่วโมงแรก) เกิดจากการขาดน้ำและอ่อนเพลียระยะคลอด ถือเป็นภาวะปกติ ไม่ต้องรีบมา รพ. ให้ดื่มน้ำพักผ่อน ข้อ ง. ควรกายบริหารเบาๆ (เช่น ขมิบช่องคลอด) งดออกกำลังกายหนักในช่วง 4-6 สัปดาห์แรก",
+                trick: "ทำความสะอาด 'หน้าไปหลัง เสมอ' / มีเซ็กส์และทำงานหนัก 'รอ 6 สัปดาห์ (หลังตรวจหลังคลอด)' / ไข้ 24 ชม.แรก 'ปกติ (กินน้ำเยอะๆ)' ไข้หลัง 24 ชม. 'ติดเชื้อ!'",
+                flip_trick: "การพยาบาลแผลฝีเย็บ (Episiotomy): 24 ชั่วโมงแรก -> ประคบเย็น (ลดบวม), หลัง 24 ชั่วโมง -> อบแสงไฟ/แช่น้ำอุ่น (Sitz bath) (เพิ่มการไหลเวียนเลือด)"
+            },
+            {
+                id: 18,
+                q: "มารดาหลังคลอดครรภ์แรก หลังคลอด 6 ชั่วโมง บ่นปวดปัสสาวะแต่ปัสสาวะไม่ออก (Dysuria/Urinary retention) ตรวจร่างกายพบยอดมดลูกอยู่เหนือระดับสะดือ 1 นิ้วมือและเอียงไปทางขวา น้ำคาวปลาสีแดงสดชุ่มผ้าอนามัยครึ่งแผ่นใน 2 ชั่วโมง การพยาบาลที่เหมาะสมที่สุดอันดับแรกคือข้อใด",
+                choices: [
+                    "สวนปัสสาวะทิ้ง (Straight catheterization) ทันทีเพื่อป้องกันภาวะตกเลือดหลังคลอดรุนแรง",
+                    "คลึงมดลูกให้แข็งตัว (Massage fundus) ก่อน แล้วจึงรายงานแพทย์เพื่อขอยาหดรัดตัวของมดลูก",
+                    "ช่วยเหลือและกระตุ้นให้มารดาลุกไปปัสสาวะในห้องน้ำด้วยตนเองก่อน โดยเปิดน้ำก๊อกให้ได้ยินเสียงน้ำไหล",
+                    "ประคบเย็นบริเวณหัวเหน่าเพื่อให้กล้ามเนื้อหูรูดกระเพาะปัสสาวะคลายตัว"
+                ],
+                ans: 3,
+                correct_exp: "ยอดมดลูกลอยสูงและเอียงขวา เป็นสัญญาณชัดเจนของกระเพาะปัสสาวะเต็ม (Full bladder) ซึ่งไปขัดขวางการหดรัดตัวของมดลูก มารดามีอาการปัสสาวะไม่ออกหลังคลอด (Urinary retention) มักเกิดจากแผลฝีเย็บบวมหรือผลจากยาชา หลักการพยาบาลต้องเริ่มจากวิธีรบกวนผู้ป่วยน้อยที่สุด (Least invasive) คือการกระตุ้นให้ถ่ายเองตามธรรมชาติ เช่น ให้ลุกไปห้องน้ำ ฟังเสียงน้ำไหล เอาน้ำอุ่นราดหัวเหน่า",
+                wrong_exp: "ข้อ ก. การสวนปัสสาวะจะทำเมื่อกระตุ้นด้วยวิธีธรรมชาติแล้วไม่ได้ผล (ภายใน 6-8 ชม.หลังคลอด) ข้อ ข. มดลูกเอียงขวาเพราะโดนเบียด ต้องแก้ที่กระเพาะปัสสาวะก่อน ข้อ ง. ต้องประคบอุ่นบริเวณหัวเหน่า ไม่ใช่ประคบเย็น เพื่อให้กล้ามเนื้อคลายตัว",
+                trick: "มดลูกลอย + เอียงขวา = ฉี่เต็ม -> กระตุ้นธรรมชาติก่อน (น้ำอุ่นราด, ฟังเสียงน้ำ) -> ไม่ได้ผลค่อยสวนฉี่",
+                flip_trick: "หากโจทย์บอกว่าน้ำคาวปลาชุ่มเต็มแผ่นผ้าอนามัย (1 แผ่นเต็ม) ภายใน 15-30 นาที และมดลูกนิ่ม (Boggy uterus) ลำดับแรกที่ต้องทำคือ 'คลึงมดลูก (Massage fundus)' ทันทีเพื่อหยุดเลือด ก่อนไปสนใจเรื่องปัสสาวะ"
+            },
+            {
+                id: 19,
+                q: "มารดาหลังคลอดวันที่ 3 บ่นว่าเต้านมคัดตึงมาก (Breast engorgement) คลำดูรู้สึกเต้านมแข็ง ร้อน และเจ็บตึงทั้งสองข้าง วัดอุณหภูมิร่างกายได้ 37.8 องศาเซลเซียส มารดากังวลว่าเป็นเต้านมอักเสบติดเชื้อ (Mastitis) พยาบาลควรประเมินและให้การพยาบาลข้อใดเป็นอันดับแรก",
+                choices: [
+                    "อธิบายว่าเป็นภาวะเต้านมอักเสบ ให้งดให้นมบุตรข้างที่ปวด และรายงานแพทย์เพื่อรับยาปฏิชีวนะ",
+                    "อธิบายว่าเป็นภาวะคัดตึงเต้านมตามปกติ แนะนำให้ประคบอุ่นก่อนให้นม ให้ทารกดูดนมให้ถูกวิธีบ่อยขึ้นทุก 2-3 ชั่วโมง และประคบเย็นหลังให้นม",
+                    "แนะนำให้มารดาลดปริมาณการดื่มน้ำลง เพื่อลดปริมาณการสร้างน้ำนมและบรรเทาอาการคัดตึง",
+                    "ช่วยนวดคลึงเต้านมอย่างแรง (Deep tissue massage) เพื่อให้น้ำนมคัดหลั่งออกและลดก้อนแข็ง"
+                ],
+                ans: 2,
+                correct_exp: "อาการคัดตึงเต้านม (Engorgement) มักเกิดในวันที่ 3-4 หลังคลอด เกิดจากเลือดและน้ำเหลืองมาคั่งเพื่อสร้างน้ำนม อาการคือเต้านมแข็ง ร้อน เจ็บตึง 'ทั้งสองข้าง' และอาจมีไข้ต่ำๆ (Milk fever) ได้ ไม่ใช่การติดเชื้อ การพยาบาลที่ดีที่สุดคือระบายน้ำนมออก โดยประคบอุ่น 3-5 นาทีก่อนให้นม (ให้น้ำนมไหลดี), ให้ลูกดูดบ่อยๆ (ทุก 2-3 ชม.), และประคบเย็นหลังให้นม (ลดบวม/ลดปวด)",
+                wrong_exp: "ข้อ ก. การติดเชื้อ (Mastitis) มักเกิดข้างเดียว (Unilateral) เป็นปั้นแดงชัดเจน ไข้สูง หนาวสั่น มักเกิดสัปดาห์ที่ 2-4 ข้อ ค. การลดน้ำดื่มทำให้แม่ขาดน้ำและน้ำนมข้นเหนียวอุดตันง่ายขึ้น ข้อ ง. การนวดแรงๆ จะทำให้เนื้อเยื่อเต้านมช้ำและอักเสบได้ ควรนวดเบาๆ เป็นวงกลม",
+                trick: "คัดตึง (Engorgement): เป็น 2 ข้าง เกิดวันที่ 3, ไข้ต่ำ -> ประคบอุ่นก่อนให้นม, ประคบเย็นหลังให้นม ให้ลูกดูดบ่อยๆ \n เต้านมอักเสบ (Mastitis): เป็นข้างเดียว แดงเป็นปั้น ไข้สูงหนาวสั่น -> ต้องกินยาปฏิชีวนะ แต่ 'ให้ลูกดูดนมข้างที่อักเสบต่อได้'",
+                flip_trick: "ถ้ามารดา 'ไม่ได้เลี้ยงลูกด้วยนมแม่ (Bottle feeding)' และมีอาการคัดตึงเต้านม ห้ามประคบอุ่นและห้ามบีบน้ำนมออกเด็ดขาด! ให้ใส่เสื้อชั้นในพยุงเต้านมให้กระชับ ประคบเย็น และกินยาแก้ปวด รอให้น้ำนมแห้งไปเอง"
+            },
+            {
+                id: 20,
+                q: "มารดาหลังคลอด 48 ชั่วโมง (Day 2 postpartum) มีผลตรวจเลือด Routine ทางห้องปฏิบัติการพบระดับเม็ดเลือดขาว (WBC) 18,000 cell/mm³ สัญญาณชีพ: อุณหภูมิ 37.2°C, PR 80 bpm, RR 18 bpm, BP 110/70 mmHg ตรวจร่างกายพบน้ำคาวปลาสีแดงไม่มีกลิ่นเหม็น มดลูกหดรัดตัวดี การแปลผล Lab และการพยาบาลที่เหมาะสมคือข้อใด",
+                choices: [
+                    "ภาวะติดเชื้อในโพรงมดลูก (Puerperal infection) รีบรายงานแพทย์เพื่อพิจารณาให้ยาปฏิชีวนะทางหลอดเลือดดำ",
+                    "ภาวะติดเชื้อทางเดินปัสสาวะ (UTI) ควรสวนเก็บปัสสาวะส่งตรวจ (Urine analysis) และเพาะเชื้อด่วน",
+                    "ภาวะปกติของมารดาหลังคลอด (Physiological leukocytosis) เม็ดเลือดขาวสามารถสูงขึ้นได้โดยไม่มีการติดเชื้อ พยาบาลควรดูแลตามปกติและประเมินสัญญาณชีพต่อไป",
+                    "ภาวะตกเลือดหลังคลอดระยะแฝง (Concealed hemorrhage) ต้องส่งตรวจเจาะระดับ Hct และ Hgb ซ้ำอย่างใกล้ชิด"
+                ],
+                ans: 3,
+                correct_exp: "ในระยะคลอดและช่วง 10-12 วันแรกหลังคลอด ร่างกายมารดามีความเครียดและบาดเจ็บจากการคลอด ทำให้เกิดภาวะ Physiological leukocytosis ระดับเม็ดเลือดขาว (WBC) สามารถพุ่งสูงขึ้นได้ถึง 20,000 - 25,000 cell/mm³ โดยที่ไม่ได้มีการติดเชื้อแต่อย่างใด เมื่อประเมินร่วมกับสัญญาณชีพปกติ (ไม่มีไข้) และน้ำคาวปลาปกติ จึงถือว่าเป็นสภาวะทางสรีรวิทยาปกติหลังคลอด",
+                wrong_exp: "ข้อ ก. และ ข. ไม่มีอาการทางคลินิกของการติดเชื้อ (อุณหภูมิ 37.2°C ถือว่าปกติ น้ำคาวปลาไม่มีกลิ่นเหม็น) ข้อ ง. อาการตกเลือดหลังคลอดจะแสดงออกทางชีพจรเร็ว (Tachycardia) ความดันตก (Hypotension) และเลือดออกทางช่องคลอดมาก ซึ่งเคสนี้สัญญาณชีพปกติ",
+                trick: "เม็ดเลือดขาว (WBC) คนท้องและหลังคลอด 'สูง 20,000-25,000 ได้ ถือเป็นเรื่องปกติ' (อย่าเพิ่งตกใจว่าเป็นติดเชื้อ ถ้าไม่มีไข้สูง > 38°C และน้ำคาวปลาปกติ)",
+                flip_trick: "นอกเหนือจาก WBC ที่สูงขึ้นแล้ว ระดับ Fibrinogen และ Clotting factors ก็ยังคงสูงอยู่ในช่วงหลังคลอด ทำให้มารดาเสี่ยงต่อภาวะ 'หลอดเลือดดำอุดตัน (DVT)' ต้องกระตุ้นให้ Early ambulation เสมอ"
+            },
+            {
+                id: 21,
+                q: "สตรีตั้งครรภ์ครรภ์แรก อายุครรภ์ 32 สัปดาห์ มาตรวจครรภ์ตามนัด แจ้งความประสงค์ต้องการเลี้ยงลูกด้วยนมแม่ พยาบาลตรวจเต้านมพบว่าหัวนมทั้งสองข้างสั้น (Short nipples) และแบนราบ (Flat nipples) เมื่อบีบลานนม หัวนมไม่บุ๋มลงไป (No inverted) สตรีรายนี้ไม่มีประวัติเจ็บครรภ์คลอดก่อนกำหนด พยาบาลควรให้คำแนะนำเพื่อเตรียมความพร้อมในการให้นมบุตรอย่างไรจึงจะเหมาะสมที่สุด",
+                choices: [
+                    "แนะนำให้ทำความสะอาดเต้านมด้วยสบู่ทุกครั้งขณะอาบน้ำ เพื่อลดการอุดตันของท่อน้ำนม",
+                    "สอนวิธีดึงรั้งลานนม (Hoffman's maneuver) และใช้ที่ดึงหัวนม (Nipple puller) เพื่อช่วยยึดท่อน้ำนม",
+                    "แนะนำให้ใส่ฝาครอบเต้านม (Breast shells) ไว้ตลอดเวลา 24 ชั่วโมง เพื่อกดลานนมให้หัวนมยื่นออกมา",
+                    "ให้อธิบายว่ายังไม่ต้องทำอะไรในระยะนี้ เพราะเมื่อทารกดูดนม หัวนมจะยื่นออกมาเองตามธรรมชาติ"
+                ],
+                ans: 2,
+                correct_exp: "มารดามีอายุครรภ์ 32 สัปดาห์ (ไตรมาสที่ 3) และไม่มีความเสี่ยงคลอดก่อนกำหนด สามารถเริ่มเตรียมหัวนมได้ การทำ Hoffman's maneuver (ใช้นิ้วชี้สองข้างวางชิดฐานหัวนมแล้วดึงแยกออกจากกัน) และการใช้ Nipple puller จะช่วยยืดเส้นใยพังผืดใต้ลานนมและท่อน้ำนม ทำให้หัวนมยื่นออกมารับกับการดูดของทารกได้ดีขึ้น",
+                wrong_exp: "ข้อ ก. ห้ามฟอกสบู่ที่หัวนมและลานนมเด็ดขาด เพราะจะล้างไขมันธรรมชาติ (Montgomery's gland secretion) ทำให้หัวนมแห้งแตก ข้อ ค. การใส่ Breast shells ใส่เฉพาะช่วงกลางวันหรือวันละ 2-3 ชั่วโมง ไม่ควรใส่ตอนนอนเพราะจะกดทับและทำให้อับชื้น ข้อ ง. หากปล่อยไว้โดยไม่เตรียมความพร้อม ทารกอาจดูดนมไม่ได้และทำให้มารดาท้อแท้",
+                trick: "หัวนมสั้น/บอด/แบน = ทำ Hoffman's + ใช้ Nipple puller / ปทุมแก้ว (Breast shell) -> ห้ามทำในคนที่มีความเสี่ยงแท้งหรือคลอดก่อนกำหนด! เพราะการกระตุ้นหัวนมทำให้มดลูกบีบตัว (Oxytocin release)",
+                flip_trick: "หากมารดามีหัวนมบุ๋ม (Inverted nipple) ของจริง (บีบแล้วหัวนมผลุบหายไป) การทำ Hoffman's อาจไม่ได้ผลดีเท่าที่ควร ต้องพึ่ง Breast shell เป็นหลักร่วมกับการจัดท่าทารกให้งับลึกถึงลานนม"
+            },
+            {
+                id: 22,
+                q: "มารดาหลังคลอด 24 ชั่วโมง กำลังให้นมบุตรครรภ์แรก พยาบาลสังเกตพบว่าทารกอมหัวนมไม่ลึก ได้ยินเสียงดูดดัง 'จุ๊บๆ' (Clicking sound) แก้มทารกนุ่มขณะดูด และมารดามีสีหน้าเจ็บปวด บ่นว่าเจ็บหัวนมมาก (Sore nipple) การพยาบาลอันดับแรกที่ควรปฏิบัติคือข้อใด",
+                choices: [
+                    "แนะนำให้มารดาทนเจ็บต่อไปสักระยะ เพราะเป็นอาการปกติของการให้นมในวันแรกๆ",
+                    "ให้นำทารกออกจากเต้านมทันทีโดยดึงออกตรงๆ แล้วให้ทารกพักก่อน",
+                    "แนะนำให้มารดางดให้นมข้างที่เจ็บ แล้วเปลี่ยนไปบีบน้ำนมด้วยมือ (Hand expression) แทน",
+                    "สอดนิ้วก้อยเข้าที่มุมปากทารกเพื่อคลายแรงดูด นำทารกออก แล้วจัดท่าให้ทารกอมลานนมให้ลึกขึ้น (Correct latching)"
+                ],
+                ans: 4,
+                correct_exp: "อาการเจ็บหัวนม ได้ยินเสียงจุ๊บ แก้มบุ๋ม เป็นสัญญาณบ่งบอกชัดเจนว่าทารก 'อมหัวนมผิดวิธี (Poor latch-on)' (อมแค่หัวนม ไม่ลึกถึงลานนม) วิธีแก้ไขที่ตรงจุดและเร่งด่วนที่สุดคือ ต้องเอาลูกออกจากเต้าอย่างถูกวิธี (สอดนิ้วก้อยเพื่อทำลายสูญญากาศ ป้องกันหัวนมฉีกขาด) แล้วเริ่มจัดท่าให้ทารกอ้าปากกว้างและงับให้ลึกถึงลานนมใหม่",
+                wrong_exp: "ข้อ ก. การเจ็บหัวนมแบบทนไม่ได้ไม่ใช่เรื่องปกติ จะนำไปสู่หัวนมแตก (Cracked nipples) ข้อ ข. การดึงทารกออกตรงๆ ขณะที่ทารกยังดูดแน่นอยู่ จะทำให้หัวนมมารดาฉีกขาดรุนแรง ข้อ ค. เป็นการแก้ปัญหาที่ปลายเหตุและทำให้ทารกไม่ได้ฝึกดูดกระตุ้นน้ำนม",
+                trick: "เจ็บหัวนม/ได้ยินเสียงจุ๊บๆ/แก้มบุ๋ม = ลูกอมผิด (Poor latch) -> 'เอานิ้วสอดมุมปาก ปลดออก แล้วให้งับใหม่ให้มิดลานนม'",
+                flip_trick: "ถ้ายืนยันว่าลูกอมลึกดีแล้วแต่แม่ยังเจ็บ ให้สงสัยภาวะพังผืดใต้ลิ้นทารกสั้น (Tongue-tie) ซึ่งทารกจะไม่สามารถแลบลิ้นออกมารองรับหัวนมแม่ได้"
+            },
+            {
+                id: 23,
+                q: "พยาบาลประเมินอายุครรภ์ทารกแรกเกิดด้วย Ballard's score พบลักษณะดังนี้: ผิวหนังบางใสเห็นเส้นเลือดชัดเจน (Transparent skin), ไม่มีขนอ่อน (No lanugo), ฝ่าเท้าไม่มีรอยย่น (No plantar creases), ลานนมแบนราบคลำไม่ได้ก้อนเนื้อเยื่อ (Imperceptible areola) และใบหูพับนิ่มไม่เด้งกลับ (Pinna flat, stays folded) จากลักษณะทางกายภาพ (Physical maturity) ดังกล่าว ทารกรายนี้มีความเสี่ยงต่อภาวะแทรกซ้อนในข้อใดมากที่สุด",
+                choices: [
+                    "ภาวะตัวเหลืองจากสรีรวิทยา (Physiological jaundice) เนื่องจากตับทำงานหนัก",
+                    "ภาวะอุณหภูมิกายต่ำ (Hypothermia) และกลุ่มอาการหายใจลำบาก (RDS)",
+                    "ภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia) จากการเป็นทารกตัวโต (Macrosomia)",
+                    "ภาวะสูดสำลักขี้เทา (Meconium Aspiration Syndrome: MAS)"
+                ],
+                ans: 2,
+                correct_exp: "ลักษณะผิวบางใส ไม่มีรอยย่นฝ่าเท้า หูพับไม่เด้งกลับ ลานนมแบนราบ ล้วนเป็นลักษณะของ ทารกคลอดก่อนกำหนด (Preterm infant) ทารกกลุ่มนี้มีไขมันใต้ผิวหนัง (Brown fat) น้อยและศูนย์ควบคุมอุณหภูมิยังไม่สมบูรณ์ จึงเสี่ยงต่อภาวะ Hypothermia สูงมาก นอกจากนี้สารลดแรงตึงผิวในปอด (Surfactant) ยังสร้างไม่เต็มที่ จึงเสี่ยงต่อภาวะหายใจลำบาก (Respiratory Distress Syndrome - RDS)",
+                wrong_exp: "ข้อ ก. ทารก Preterm เสี่ยงตัวเหลืองจริง แต่มักเป็น Pathological หรือเหลืองรุนแรงกว่าปกติ ไม่ใช่แค่ Physiological ข้อ ค. Macrosomia มักเกิดในทารกตัวโต/แม่เป็นเบาหวาน ไม่ใช่ลักษณะในโจทย์ ข้อ ง. MAS มักพบในทารกที่คลอดเกินกำหนด (Post-term) หรือทารกที่ขาดออกซิเจนในครรภ์รุนแรง",
+                trick: "Preterm (คลอดก่อนกำหนด) = 'ผิวใส หูพับนิ่ม เท้าเรียบ' -> เสี่ยง หนาว (Hypothermia), หอบ (RDS), เหลืองเร็ว / Post-term (คลอดเกินกำหนด) = 'ผิวลอก เหี่ยว เล็บยาว ขี้เทาปน'",
+                flip_trick: "ถ้าโจทย์ถามเรื่องการประเมินระบบประสาทกล้ามเนื้อ (Neuromuscular maturity) ทารก Preterm จะมีลักษณะตัวอ่อนปวกเปียก แขนขาเหยียดตรง (Extension) และ มุมข้อมือ (Square window) จะหักพับได้น้อยกว่าทารกครบกำหนด"
+            },
+            {
+                id: 24,
+                q: "ในการประเมินปฏิกิริยาสะท้อนกลับ (Reflexes) ของทารกแรกเกิดอายุ 24 ชั่วโมง ข้อใดถือเป็นความผิดปกติที่พยาบาลต้องรายงานกุมารแพทย์",
+                choices: [
+                    "ทารกหันศีรษะและอ้าปากตามทิศทางที่พยาบาลใช้นิ้วลูบแก้ม (Rooting reflex)",
+                    "เมื่อพยาบาลตบมือเสียงดัง ทารกตกใจ แขนและขาเหยียดกางออกแล้วโอบเข้าหากัน (Moro reflex) ทั้งสองข้าง",
+                    "เมื่อพยาบาลใช้นิ้วกรีดฝ่าเท้าทารกจากส้นเท้าขึ้นไปหานิ้วเท้า นิ้วหัวแม่เท้ากระดกขึ้นและนิ้วอื่นๆ กางออก (Positive Babinski reflex)",
+                    "เมื่อพยาบาลทำ Moro reflex ทารกมีการกางแขนและหดแขนเข้าหาตัวเพียงข้างขวาข้างเดียว ส่วนแขนซ้ายแนบชิดลำตัวและข้อมือตก (Asymmetrical Moro reflex)"
+                ],
+                ans: 4,
+                correct_exp: "Moro reflex ที่กางออกและโอบเข้าไม่เท่ากันทั้งสองข้าง (Asymmetrical) บ่งชี้ถึงความผิดปกติ เช่น กระดูกไหปลาร้าหัก (Clavicle fracture) จากการคลอดติดไหล่ หรือมีการบาดเจ็บของเส้นประสาท Brachial plexus (Erb's palsy) ซึ่งแขนข้างที่ผิดปกติจะตกและขยับไม่ได้ พยาบาลต้องรายงานแพทย์ทันที",
+                wrong_exp: "ข้อ ก, ข, และ ค ล้วนเป็น Reflex ปกติที่ต้องพบในทารกแรกเกิด (Babinski reflex จะบวกในทารกจนถึงอายุประมาณ 1 ปีถือเป็นเรื่องปกติ แตกต่างจากผู้ใหญ่ที่ต้องเป็นลบ)",
+                trick: "Moro สองข้างไม่เท่ากัน = กระดูกไหปลาร้าหัก หรือ เส้นประสาทแขนขาด (Erb's palsy) มักพบในเด็กตัวโตที่คลอดติดไหล่",
+                flip_trick: "หากโจทย์ระบุว่า ทารก 'ไม่มี Moro reflex เลยทั้งสองข้าง' (Absent Moro reflex) แสดงว่าทารกอาจมีภาวะสมองบวม ขาดออกซิเจนรุนแรง (Severe CNS injury) หรือถูกกดทับจากยา"
+            },
+            {
+                id: 25,
+                q: "ทารกแรกเกิดน้ำหนัก 3,000 กรัม อายุ 1 ชั่วโมง มารดามีผลเลือด HBsAg เป็นบวก (Positive) สัญญาณชีพทารกปกติ พยาบาลควรให้การพยาบาลเรื่องการให้ภูมิคุ้มกันทารกแรกเกิดในข้อใดจึงจะถูกต้องที่สุด",
+                choices: [
+                    "ฉีดวัคซีนป้องกันวัณโรค (BCG) และวัคซีนตับอักเสบบี (HBV) บริเวณต้นขาคนละข้าง ภายใน 12 ชั่วโมงแรก",
+                    "ฉีดอิมมูโนโกลบูลินป้องกันตับอักเสบบี (HBIG) และวัคซีนตับอักเสบบี (HBV) บริเวณต้นขาคนละข้าง ภายใน 12 ชั่วโมงแรก",
+                    "งดการฉีดวัคซีนทุกชนิดจนกว่าจะทราบผลเลือดทารก และแยกทารกไม่ให้ดูดนมแม่",
+                    "ฉีดวัคซีนตับอักเสบบี (HBV) ภายใน 24 ชั่วโมง และนัดมาฉีด HBIG เมื่ออายุครบ 1 เดือน"
+                ],
+                ans: 2,
+                correct_exp: "เมื่อมารดาเป็นพาหะไวรัสตับอักเสบบี (HBsAg Positive) ทารกมีความเสี่ยงสูงมากที่จะติดเชื้อขณะคลอด มาตรฐานการดูแลคือทารกต้องได้รับทั้งวัคซีน (Active immunization: HBV) และเซรุ่มภูมิคุ้มกันต้านทานโรค (Passive immunization: HBIG) ภายใน 12 ชั่วโมงแรกหลังคลอด โดยฉีดเข้ากล้ามเนื้อ (IM) ที่ต้นขา (Vastus lateralis) คนละข้างกัน",
+                wrong_exp: "ข้อ ก. ได้รับวัคซีนไม่ครบถ้วน ขาด HBIG ข้อ ค. ผิดหลักการอย่างยิ่ง ทารกที่ได้รับ HBIG + HBV สามารถดูดนมแม่ได้ตามปกติ ไม่จำเป็นต้องแยก ข้อ ง. HBIG ต้องให้ภายใน 12 ชั่วโมงแรกเท่านั้น (ช้าสุดไม่เกิน 7 วัน แต่ประสิทธิภาพจะลดลงมาก)",
+                trick: "แม่เป็นพาหะตับบี (HBsAg +) = ลูกต้องได้วัคซีนแพ็คคู่ 'HBV + HBIG' คนละขา ภายใน 12 ชม. -> แล้วกินนมแม่ต่อได้เลย!",
+                flip_trick: "วัคซีน BCG (ป้องกันวัณโรค) จะฉีดเข้าในผิวหนัง (Intradermal) ที่ต้นแขนซ้าย และจะทิ้งรอยแผลเป็นไว้ หากโจทย์ถามถึงวัคซีนที่ให้ทางปาก (Oral) ในทารก จะเป็นวัคซีนป้องกันโรตาไวรัส (Rotavirus) ที่เริ่มให้ตอนอายุ 2 เดือน"
+            },
+            {
+                id: 26,
+                q: "ทารกแรกเกิดน้ำหนัก 4,200 กรัม (Macrosomia) คลอดจากมารดาที่เป็นเบาหวานขณะตั้งครรภ์ (GDM) อายุ 2 ชั่วโมง ทารกมีอาการกระสับกระส่าย แขนขาสั่น (Jitteriness) และหายใจเร็ว พยาบาลเจาะเลือดทางส้นเท้า (Capillary blood glucose) ได้ค่า 25 mg/dL พยาบาลควรให้การดูแลทารกรายนี้อย่างไรเป็นอันดับแรก",
+                choices: [
+                    "กระตุ้นให้มารดาให้นมบุตรทันที (Breastfeeding) แล้วเจาะเลือดซ้ำในอีก 1 ชั่วโมง",
+                    "ป้อนน้ำตาลกลูโคส 5% (5% Glucose water) 30 ml ทางปาก เพื่อเพิ่มระดับน้ำตาลเร่งด่วน",
+                    "ห่อตัวทารกให้อบอุ่นใต้เครื่อง Radiant warmer เพื่อลดการเผาผลาญพลังงาน",
+                    "รายงานกุมารแพทย์ทันทีเพื่อพิจารณาให้สารละลายกลูโคส (10% D/W) ทางหลอดเลือดดำ (IV)"
+                ],
+                ans: 4,
+                correct_exp: "ทารกมีภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia < 40 mg/dL) และที่สำคัญคือ 'มีอาการแสดง (Symptomatic)' เช่น สั่น ซึม หายใจเร็ว เมื่อมีอาการแสดงทางระบบประสาทและระดับน้ำตาลต่ำมาก (25 mg/dL) แนวทางเวชปฏิบัติคือต้องให้ 10% Dextrose ทางหลอดเลือดดำ (IV) ทันทีเพื่อป้องกันสมองถูกทำลาย (Brain damage)",
+                wrong_exp: "ข้อ ก. การให้กินนมแม่ (Enteral feeding) เป็นตัวเลือกแรกเฉพาะในกรณีที่น้ำตาลต่ำแต่ 'ไม่มีอาการ (Asymptomatic)' เท่านั้น ข้อ ข. ไม่นิยมให้กินน้ำเชื่อมหรือน้ำตาลทางปากในเด็กแรกเกิด เพราะเสี่ยงสำลักและแก้ปัญหาได้ช้า ข้อ ค. การอุ่นตัวทารกเป็นสิ่งที่ดีแต่ไม่ใช่ First priority ในการแก้ภาวะ Hypoglycemia รุนแรงแบบนี้",
+                trick: "น้ำตาลต่ำ (< 40 mg/dL) + ไม่มีอาการ = ให้กินนมแม่/นมผสม -> น้ำตาลต่ำ + มีอาการ (สั่น, ซึม, หายใจเร็ว, ชัก) = แทงเส้นให้น้ำตาล 10% D/W IV ด่วน!",
+                flip_trick: "ในทารกที่ตัวเล็กกว่ากำหนด (SGA) ก็มีความเสี่ยงสูงต่อภาวะน้ำตาลในเลือดต่ำเช่นกัน เนื่องจากมีพลังงานสะสม (Glycogen store) ที่ตับน้อย"
+            },
+            {
+                id: 27,
+                q: "ทารกแรกเกิดอายุ 3 วัน (72 ชั่วโมง) มารดาสังเกตเห็นใบหน้าและหน้าอกทารกมีสีเหลือง (Kramer's zone 2) ทารกดูดนมแม่ได้ดี อุจจาระสีเหลืองทอง 3-4 ครั้งต่อวัน ปัสสาวะสีใส ผลตรวจ Microbilirubin (MB) = 11 mg/dL การประเมินภาวะตัวเหลืองและการพยาบาลข้อใดถูกต้องที่สุด",
+                choices: [
+                    "เป็นภาวะตัวเหลืองผิดปกติ (Pathological jaundice) ต้องงดนมแม่ทันที 24 ชั่วโมง",
+                    "เป็นภาวะตัวเหลืองปกติ (Physiological jaundice) แนะนำให้มารดาให้นมบุตรบ่อยขึ้นทุก 2-3 ชั่วโมงเพื่อเพิ่มการขับบิลิรูบินทางอุจจาระ",
+                    "เป็นภาวะ Breast milk jaundice แนะนำให้นำทารกไปตากแดดอ่อนๆ ยามเช้าเพื่อลดระดับบิลิรูบิน",
+                    "ระดับบิลิรูบินอยู่ในเกณฑ์อันตราย ต้องรายงานแพทย์เพื่อนำทารกเข้าตู้ส่องไฟรักษา (Phototherapy) ทันที"
+                ],
+                ans: 2,
+                correct_exp: "อาการตัวเหลืองที่ปรากฏในวันที่ 3-4 หลังคลอด โดยมีระดับบิลิรูบินไม่สูงมาก (MB = 11 mg/dL ในวันที่ 3 ถือว่าต่ำกว่าเกณฑ์ต้องส่องไฟ) ทารกดูดนมดี ขับถ่ายปกติ เป็นลักษณะคลาสสิกของ Physiological jaundice (ตัวเหลืองทางสรีรวิทยา) เกิดจากการทำงานของตับทารกยังไม่สมบูรณ์ การพยาบาลที่ดีที่สุดคือให้ทารกดูดนมแม่บ่อยๆ เพราะนมแม่มีฤทธิ์เป็นยาระบายอ่อนๆ ช่วยขับขี้เทาและบิลิรูบินออกทางลำไส้",
+                wrong_exp: "ข้อ ก. ตัวเหลืองผิดปกติ (Pathological) มักเกิดภายใน 24 ชั่วโมงแรกหลังคลอด ขอบเขตการเหลืองไปถึงแขนขา และระดับบิลิรูบินสูงมาก ข้อ ค. การตากแดดไม่ใช่วิธีมาตรฐานทางการแพทย์ในการรักษาภาวะตัวเหลืองแล้ว และเสี่ยงต่อผิวไหม้แดด (Sunburn) ข้อ ง. ค่า MB 11 mg/dL ในวันที่ 3 ยังไม่ถึงเกณฑ์ (Indication) ในการส่องไฟรักษา",
+                trick: "เหลืองภายใน 24 ชม.แรก = ผิดปกติ (Pathological) | เหลืองวันที่ 3-5 = ปกติ (Physiological) -> ให้ดูดนมแม่บ่อยๆ ให้อึออกเยอะๆ",
+                flip_trick: "หากทารกได้รับการส่องไฟ (Phototherapy) การพยาบาลที่สำคัญคือ 'ปิดตา (Eye patch) เสมอเพื่อป้องกันจอประสาทตาเสื่อม', 'พลิกตัวทุก 2 ชม.', 'ถอดเสื้อผ้าออกให้หมดเหลือแต่แพมเพิส', และ 'เฝ้าระวังภาวะขาดน้ำ (Dehydration)'"
+            },
+            {
+                id: 28,
+                q: "ทารกคลอดโดยใช้เครื่องดูดสุญญากาศ (Vacuum extraction) อายุ 24 ชั่วโมง มารดาสังเกตเห็นศีรษะทารกมีรอยบวมโน คลำได้ลักษณะนุ่มๆ ขอบเขตไม่ชัดเจน และรอยบวมนั้นข้ามแนวรอยประสานกระดูกกะโหลกศีรษะ (Cross suture line) มารดากังวลใจมาก พยาบาลควรให้ข้อมูลและคำแนะนำอย่างไร",
+                choices: [
+                    "เป็นภาวะเลือดออกใต้เยื่อหุ้มกระดูก (Cephalhematoma) ต้องให้กุมารแพทย์ทำการเจาะดูดเลือดออก",
+                    "เป็นภาวะความผิดปกติของโครงสร้างกะโหลกศีรษะแต่กำเนิด ให้สังเกตอาการชักอย่างใกล้ชิด",
+                    "เป็นภาวะเลือดออกในช่องว่างใต้ชั้นเยื่อหุ้มสมอง (Subgaleal hemorrhage) ซึ่งเป็นภาวะฉุกเฉิน ต้องเตรียมให้เลือด",
+                    "เป็นภาวะบวมน้ำใต้หนังศีรษะ (Caput succedaneum) เกิดจากแรงกดทับหรือแรงดูดขณะคลอด รอยบวมจะยุบและหายไปเองภายใน 3-4 วัน"
+                ],
+                ans: 4,
+                correct_exp: "ลักษณะบวมนุ่ม ขอบเขตไม่ชัด และที่สำคัญคือ 'ข้าม Suture line ได้' เป็นลักษณะจำเพาะของ Caput succedaneum ซึ่งเป็นแค่การบวมน้ำ/บวมเลือดซ้ำ (Edema) ใต้ชั้นผิวหนังจากแรงดูดของ Vacuum หรือการกดทับตอนคลอด ภาวะนี้ไม่อันตรายและจะหายไปเองใน 2-4 วัน พยาบาลเพียงแค่อธิบายคลายความวิตกกังวลให้มารดา",
+                wrong_exp: "ข้อ ก. Cephalhematoma คือก้อนเลือดใต้เยื่อหุ้มกระดูก ก้อนจะตึง ขอบเขตชัดเจน และ 'ไม่ข้าม Suture line' (เพราะเยื่อหุ้มกระดูกติดกับขอบรอยประสาน) การเจาะดูดก็ห้ามทำเพราะเสี่ยงติดเชื้อ ข้อ ข. และ ค. เป็นภาวะที่รุนแรงมาก ซึ่งไม่ตรงกับลักษณะทางคลินิกเบื้องต้น",
+                trick: "Caput: ข้ามเส้น (Cross suture), นุ่มบวมน้ำ, ยุบเร็ว (2-4 วัน) -> ทริค: ใส่หมวก (Cap) คลุมข้ามหัวได้ทั้งใบ | Cephalhematoma: ไม่ข้ามเส้น, เป็นก้อนเลือด, ยุบช้า -> ทริค: เลือดออกติดกระดูก ข้ามไม่ได้",
+                flip_trick: "ทารกที่เป็น Cephalhematoma จะมีความเสี่ยงสูงต่อ 'ภาวะตัวเหลือง (Jaundice)' ในภายหลัง เนื่องจากเม็ดเลือดแดงในก้อนเลือดที่คั่งอยู่แตกตัวและเปลี่ยนเป็นบิลิรูบิน"
+            },
+            {
+                id: 29,
+                q: "มารดาให้นมบุตรวันที่ 2 บ่นเจ็บหัวนมมาก พยาบาลประเมินการดูดนมของทารกพบว่า ทารกอ้าปากไม่กว้าง ไม่สามารถแลบลิ้นออกมารองรับลานนมมารดาได้ พยาบาลตรวจช่องปากทารกพบพังผืดใต้ลิ้นยึดติดมาถึงปลายลิ้น (Ankyloglossia) ทำให้ลิ้นมีลักษณะเป็นรูปหัวใจ (Heart-shaped tongue) เมื่อร้อง การพยาบาลที่เหมาะสมที่สุดคือข้อใด",
+                choices: [
+                    "แนะนำให้มารดาใช้แผ่นปทุมแก้ว (Breast shield) ครอบหัวนมขณะให้นมทารกตลอดเวลา",
+                    "อธิบายมารดาว่าภาวะนี้ทารกไม่สามารถดูดนมแม่ได้เลย ให้เปลี่ยนไปป้อนนมผงด้วยขวดทันที",
+                    "ปรึกษากุมารแพทย์หรือศัลยแพทย์เพื่อพิจารณาทำการตัดพังผืดใต้ลิ้น (Frenulotomy) เพื่อช่วยให้ทารกดูดนมได้ดีขึ้น",
+                    "สอนมารดาให้ใช้นิ้วมือล้วงเข้าไปดึงลิ้นทารกออกมาบ่อยๆ เพื่อยืดพังผืดให้หย่อนตัว"
+                ],
+                ans: 3,
+                correct_exp: "ภาวะพังผืดใต้ลิ้นสั้น (Tongue-tie หรือ Ankyloglossia) ทำให้ทารกแลบลิ้นมารีดน้ำนมที่ลานนมไม่ได้ ต้องใช้เหงือกกัดหัวนมแม่แทน ทำให้แม่เจ็บหัวนมมากและได้น้ำนมไม่พอ หากประเมินพบชัดเจนว่าเป็นอุปสรรคต่อการกินนม การรักษาที่ได้ผลดีและปลอดภัยคือการตัดพังผืดออก (Frenulotomy/Tongue-tie release) ซึ่งเป็นหัตถการเล็กๆ ใช้เวลาไม่นาน หลังตัดเสร็จทารกสามารถดูดนมแม่ต่อได้ทันทีและอาการเจ็บหัวนมของแม่จะหายไป",
+                wrong_exp: "ข้อ ก. การใช้แผ่นยางครอบ (Nipple shield) อาจช่วยบรรเทาเจ็บชั่วคราว แต่ไม่ได้แก้ปัญหาที่ต้นเหตุและอาจทำให้น้ำนมลดลง ข้อ ข. ทารก Tongue-tie สามารถกินนมแม่ได้หากได้รับการแก้ไข ไม่จำเป็นต้องหย่านม ข้อ ง. การใช้นิ้วดึงลิ้นไม่ได้ผลในการยืดพังผืดและอาจทำให้ทารกบาดเจ็บหรือสำลักได้",
+                trick: "Tongue-tie (พังผืดใต้ลิ้นสั้น) = ลูกแลบลิ้นไม่ได้ (ลิ้นรูปหัวใจ) -> แม่เจ็บหัวนม ลูกกินไม่อิ่ม -> แก้โดย ปรึกษาหมอตัดพังผืด (Frenulotomy) ตัดเสร็จดูดเต้าต่อได้เลย",
+                flip_trick: "ถ้าโจทย์ถามถึงความผิดปกติในการดูด (Sucking defect) ที่เกิดจากปากแหว่งเพดานโหว่ (Cleft lip/Cleft palate) การพยาบาลคือต้องใช้จุกนมพิเศษ (Cross-cut nipple) หรือช้อนป้อน และต้องจับทารกนั่งหัวสูงขณะให้นมเพื่อป้องกันการสำลัก"
+            },
+            {
+                id: 30,
+                q: "ทารกแรกเกิดอายุ 2 สัปดาห์ มารดาพามาพบพยาบาลที่คลินิกสุขภาพเด็กดีด้วยอาการมีน้ำตาคลอเบ้าตาข้างขวาตลอดเวลาและมีขี้ตาสีเหลืองขุ่น (Eye discharge) แต่ตาขาวไม่แดง ไม่บวม (No conjunctivitis) พยาบาลประเมินเบื้องต้นเข้าได้กับภาวะท่อน้ำตาอุดตัน (Nasolacrimal duct obstruction) พยาบาลควรให้คำแนะนำมารดาในการดูแลทารกอย่างไร",
+                choices: [
+                    "แนะนำให้มารดาบีบน้ำนมหยอดตาให้ทารก เพื่อใช้แอนติบอดี้จากน้ำนมแม่รักษาอาการอักเสบ",
+                    "หยอดตาด้วยยาปฏิชีวนะ (Antibiotic eye drop) ทันทีเพื่อป้องกันการติดเชื้อลามเข้าสู่สมอง",
+                    "ใช้สำลีชุบน้ำเกลือ (Normal saline) เช็ดตาจากหัวตาไปหางตา และสอนมารดานวดบริเวณหัวตาคลึงไล่ลงมาที่ข้างจมูกเบาๆ",
+                    "อธิบายว่าเป็นภาวะปกติที่พบได้ ให้ปล่อยไว้ตามธรรมชาติ ท่อน้ำตาจะเปิดเองเมื่ออายุครบ 1 ปี ห้ามแตะต้องบริเวณตา"
+                ],
+                ans: 3,
+                correct_exp: "ภาวะท่อน้ำตาอุดตัน (Nasolacrimal duct obstruction) พบบ่อยในทารกแรกเกิด อาการคือมีน้ำตาคลอและมีขี้ตาแฉะ แต่ไม่มีอาการตาแดงอักเสบ การดูแลเบื้องต้นที่ดีที่สุดคือรักษาความสะอาด (เช็ดตาจากหัวตาไปหางตา) และ 'การนวดหัวตา (Nasolacrimal massage/Crigler massage)' โดยใช้นิ้วก้อยหรือนิ้วชี้คลึงบริเวณหัวตาแล้วรูดลงมาตามสันจมูก เพื่อเพิ่มความดันในท่อน้ำตาให้พังผืดที่อุดตันทะลุเปิดออก",
+                wrong_exp: "ข้อ ก. การใช้น้ำนมแม่หยอดตาเป็นความเชื่อที่ผิดและอาจเพิ่มความเสี่ยงติดเชื้อแบคทีเรีย ข้อ ข. ตาขาวไม่แดง ไม่มีอาการอักเสบชัดเจน จึงยังไม่จำเป็นต้องใช้ยาปฏิชีวนะหยอดตา ข้อ ง. แม้ส่วนใหญ่จะเปิดเองได้จริง แต่ต้องนวดช่วยกระตุ้นด้วย หากปล่อยไว้เฉยๆ อาจทำให้ติดเชื้อแทรกซ้อน (Dacryocystitis) ได้",
+                trick: "ทารกมีขี้ตาแฉะข้างเดียว + ตาไม่แดง = ท่อน้ำตาตัน -> นวดหัวตารูดลงจมูก (Nasolacrimal massage) + เช็ดตาหัวไปหาง",
+                flip_trick: "หากโจทย์ระบุว่าทารกอายุ 3 วัน ตาบวมแดงมากทั้งสองข้าง มีหนองไหลเยิ้ม มารดามีประวัติตกขาวคันช่องคลอดขณะตั้งครรภ์ ให้สงสัยว่าติดเชื้อหนองใน (Gonococcal ophthalmia neonatorum) ซึ่งถือเป็นเรื่องซีเรียส ต้องรายงานแพทย์และให้ยาปฏิชีวนะทางหลอดเลือดดำด่วน!"
+            },
+            {
+                id: 31,
+                q: "พยาบาลแรกรับประเมินทารกแรกเกิดอายุ 1 ชั่วโมง พบลักษณะกล้ามเนื้ออ่อนปวกเปียก (Hypotonia), ศีรษะแบน (Brachycephaly), หางตาชี้ขึ้น (Upslanting palpebral fissures), ดั้งจมูกแบน, ลิ้นจุกปาก (Protruding tongue) และมีเส้นลายมือตัดขวางเส้นเดียว (Single palmar crease) มารดาสังเกตเห็นและร้องไห้ถามพยาบาลว่า 'ลูกหนูเป็นอะไร ทำไมหน้าตาไม่เหมือนเด็กคนอื่น' การพยาบาลอันดับแรกที่เหมาะสมที่สุดคือข้อใด",
+                choices: [
+                    "อธิบายให้มารดาทราบทันทีว่าทารกมีลักษณะของกลุ่มอาการดาวน์ (Down syndrome) และต้องตรวจโครโมโซมยืนยัน",
+                    "นำทารกไปไว้ที่ห้องเด็กป่วย (NICU) เพื่อแยกจากมารดาชั่วคราว ป้องกันมารดาเกิดภาวะซึมเศร้าหลังคลอด",
+                    "สัมผัสมารดาอย่างนุ่มนวล รับฟังความรู้สึก ยอมรับความตกใจของมารดา และแจ้งกุมารแพทย์มาเป็นผู้ให้ข้อมูลการวินิจฉัยโรค",
+                    "แจ้งมารดาว่าลักษณะเหล่านี้เป็นเพียงความผิดปกติเล็กน้อยที่สามารถหายได้เองเมื่อทารกโตขึ้น"
+                ],
+                ans: 3,
+                correct_exp: "ลักษณะที่พบเข้าได้กับกลุ่มอาการดาวน์ (Down syndrome) ซึ่งเป็นภาวะที่กระทบกระเทือนจิตใจบิดามารดาอย่างรุนแรง หน้าที่ของพยาบาลคือการให้การสนับสนุนด้านจิตใจ (Psychological support) รับฟัง และแสดงความเห็นอกเห็นใจ ส่วนการแจ้งการวินิจฉัยโรคที่ร้ายแรงหรือโรคทางพันธุกรรม (Bad news breaking) ควรเป็นหน้าที่ของแพทย์ผู้รักษา",
+                wrong_exp: "ข้อ ก. พยาบาลไม่ควรด่วนสรุปการวินิจฉัยและแจ้งเอง เพราะอาจทำให้สถานการณ์แย่ลง ข้อ ข. การแยกทารกยิ่งทำลายสายใยผูกพัน (Bonding) ทารกกลุ่มนี้สามารถอยู่กับแม่ได้หากไม่มีภาวะแทรกซ้อนทางกายอื่นๆ ข้อ ง. เป็นการให้ข้อมูลที่ผิดพลาดและให้ความหวังลมๆ แล้งๆ",
+                trick: "เจอเด็กดาวน์ / เด็กพิการแต่กำเนิด = พยาบาล 'Support จิตใจแม่' -> แพทย์ 'เป็นคนบอกโรค (Diagnose)'",
+                flip_trick: "ทารก Down syndrome มักมีความผิดปกติที่ต้องเฝ้าระวังอย่างใกล้ชิดในระยะแรกเกิดคือ 'โรคหัวใจพิการแต่กำเนิด (Congenital heart disease)' และ 'การอุดตันของทางเดินอาหาร (Duodenal atresia)'"
+            },
+            {
+                id: 32,
+                q: "พยาบาลตรวจร่างกายทารกแรกเกิดพบว่าเท้าทั้งสองข้างมีลักษณะบิดงอเข้าด้านในและปลายเท้าจิกชี้ลง (Talipes equinovarus) พยาบาลใช้มือจับปลายเท้าของทารกเพื่อดัดให้กลับมาอยู่ในตำแหน่งปกติทางกายวิภาค แต่พบว่ามีแรงต้าน ไม่สามารถดัดให้ตรงได้ (Resistance to passive movement) การแปลผลและการพยาบาลข้อใดถูกต้องที่สุด",
+                choices: [
+                    "เป็นภาวะเท้าปุกเทียม (Positional club foot) เกิดจากการถูกกดทับในครรภ์มารดา แนะนำมารดาดัดเท้าทารกบ่อยๆ",
+                    "เป็นภาวะเท้าปุกแท้ (True club foot/Structural) ต้องรายงานแพทย์เพื่อพิจารณาการรักษาด้วยการเข้าเฝือก (Serial casting) ตั้งแต่สัปดาห์แรก",
+                    "เป็นภาวะกระดูกหักจากการคลอด (Birth trauma) ต้องดามด้วยเฝือกอ่อนและงดการขยับเขยื้อน",
+                    "เป็นการเกร็งตัวของกล้ามเนื้อตามปกติของทารกแรกเกิด จะค่อยๆ คลายตัวเมื่ออายุ 1 เดือน"
+                ],
+                ans: 2,
+                correct_exp: "Club foot (เท้าปุก) มี 2 แบบ หากจับดัดให้กลับมาตรงได้ง่ายๆ เรียกว่าแบบเทียม (Positional) ซึ่งเกิดจากท่าทางในมดลูก แค่จับดัดหรือกระตุ้นเบาๆ ก็หาย แต่ถ้า 'จับดัดแล้วต้าน ดัดไม่ขึ้น' แสดงว่าเป็นแบบแท้ (Structural/True club foot) ที่มีความผิดปกติของกระดูกและเอ็น ต้องรักษาโดยแพทย์ออร์โธปิดิกส์ด้วยการดัดและเข้าเฝือกเปลี่ยนทุกสัปดาห์ (Ponseti method) ตั้งแต่แรกเกิดเพราะกระดูกยังอ่อนอยู่",
+                wrong_exp: "ข้อ ก. ผิดเพราะประเมินแล้วดัดไม่ได้ จึงไม่ใช่แบบเทียม ข้อ ค. กระดูกหักมักมีอาการบวม ร้องเจ็บ ไม่ใช่ลักษณะบิดจิกเข้าด้านในสมมาตร ข้อ ง. ไม่ใช่อาการปกติ",
+                trick: "เท้าปุก (Club foot) -> 'ดัดได้ = เทียม (แม่นวดได้) / ดัดไม่ได้ = แท้ (ส่งหมอเข้าเฝือกด่วน!)'",
+                flip_trick: "การดูแลทารกที่ใส่เฝือก (Cast care) พยาบาลต้องเน้นย้ำมารดาเรื่องการสังเกต 'สี ปลายเท้า อุณหภูมิ และการบวม' (Neurovascular check) หากปลายเท้าเขียวเย็น ต้องรีบมาพบแพทย์ทันที"
+            },
+            {
+                id: 33,
+                q: "ทารกแรกเกิดครบกำหนด อายุ 48 ชั่วโมง มารดารายงานว่าทารกยังไม่ถ่ายอุจจาระเลยตั้งแต่เกิด (Failure to pass meconium) พยาบาลตรวจร่างกายพบหน้าท้องโป่งตึง (Abdominal distension) ทารกดูดนมได้น้อยและมีอาเจียนสีเขียวปนเหลือง (Bilious vomiting) การพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    "สวนเก็บอุจจาระด้วยน้ำเกลืออุ่น (Normal saline enema) เพื่อกระตุ้นการขับถ่าย",
+                    "ให้นมบุตรทางสายยาง (OG tube feeding) เพื่อกระตุ้นการทำงานของลำไส้",
+                    "แนะนำมารดานวดหน้าท้องทารกเป็นรูปตัว U คว่ำ (I Love You massage) เบาๆ",
+                    "งดน้ำและนม (NPO) ทันที ดูแลให้สารน้ำทางหลอดเลือดดำ และรายงานแพทย์ด่วน"
+                ],
+                ans: 4,
+                correct_exp: "ปกติทารกต้องถ่ายขี้เทา (Meconium) ภายใน 24-48 ชั่วโมงแรก หากไม่ถ่ายร่วมกับมีท้องอืดและ 'อาเจียนมีน้ำดีปน (Bilious vomiting)' เป็นสัญญาณอันตรายของการอุดตันของลำไส้ (Intestinal obstruction) หรือ Meconium plug/ileus (ขี้เทาอุดตัน) การพยาบาลฉุกเฉินคือต้องให้พักลำไส้ (NPO) ทันที ป้องกันการสำลัก ให้ IV fluid และรายงานแพทย์เพื่อตรวจเพิ่มเติม",
+                wrong_exp: "ข้อ ก. การสวนอุจจาระในทารกแรกเกิดที่มีภาวะลำไส้อุดตันโดยที่แพทย์ยังไม่ได้ประเมิน เสี่ยงต่อลำไส้ทะลุ (Bowel perforation) ข้อ ข. ยิ่งให้นมยิ่งอาเจียนและสำลักลงปอด ข้อ ค. การนวดหน้าท้องใช้กับเด็กที่ท้องผูกทั่วไป ไม่ใช่เด็กที่มีอาการอุดตันเฉียบพลัน",
+                trick: "ไม่ถ่ายขี้เทาใน 48 ชม. + ท้องอืด + อาเจียนสีเขียว (น้ำดี) = ลำไส้ตัน/ขี้เทาอุดตัน -> 'NPO ทันที + ให้น้ำเกลือ + ห้ามสวนเองเด็ดขาด!'",
+                flip_trick: "ภาวะขี้เทาอุดตัน (Meconium ileus) มักสัมพันธ์กับโรคทางพันธุกรรมคือ 'Cystic fibrosis' ส่วนถ้าทารกถ่ายขี้เทาช้าและตรวจพบว่าไม่มีปมประสาทที่ลำไส้ส่วนปลาย จะเป็นโรค 'Hirschsprung's disease'"
+            },
+            {
+                id: 34,
+                q: "ทารกอายุ 1 เดือน ดื่มนมผสมสูตรปกติ (Cow's milk formula) มารดาพามาพบแพทย์ด้วยอาการถ่ายเหลวเป็นน้ำ มีฟองปน (Frothy stool) มีกลิ่นเปรี้ยวจัด ท้องอืด ร้องกวนบ่อย และผิวหนังบริเวณรอบทวารหนักแดงถลอก (Perianal excoriation) แพทย์วินิจฉัยว่าเป็นภาวะย่อยน้ำตาลแลคโตสผิดปกติ (Lactose intolerance) พยาบาลควรให้คำแนะนำมารดาตามข้อใด",
+                choices: [
+                    "แนะนำให้เปลี่ยนไปใช้นมถั่วเหลือง (Soy-based formula) หรือนมสูตร Lactose-free ชั่วคราว",
+                    "แนะนำให้ต้มน้ำที่ชงนมให้เดือดนานขึ้น เพื่อฆ่าเชื้อแบคทีเรียที่ทำให้เกิดอาการท้องเสีย",
+                    "แนะนำให้มารดาเจือจางนมผสมให้ใสขึ้นโดยเพิ่มน้ำเป็น 2 เท่า เพื่อให้ลำไส้ย่อยได้ง่ายขึ้น",
+                    "ทาแป้งฝุ่นหนาๆ บริเวณรอบทวารหนักทุกครั้งหลังเปลี่ยนผ้าอ้อมเพื่อป้องกันการเสียดสี"
+                ],
+                ans: 1,
+                correct_exp: "ภาวะ Lactose intolerance เกิดจากลำไส้ขาดเอนไซม์แลคเตส ทำให้น้ำตาลแลคโตสในนมวัวถูกแบคทีเรียหมัก เกิดแก๊ส (ท้องอืด/ถ่ายมีฟอง) และเกิดกรดแลคติก (อุจจาระมีกลิ่นเปรี้ยวและกัดก้นจนแดง) วิธีแก้คือต้องหลีกเลี่ยงน้ำตาลแลคโตส โดยเปลี่ยนไปกินนมสูตรที่ไม่มีแลคโตส (Lactose-free) หรือนมถั่วเหลือง (Soy formula) จนกว่าลำไส้จะฟื้นตัว",
+                wrong_exp: "ข้อ ข. ภาวะนี้ไม่ได้เกิดจากเชื้อแบคทีเรีย การต้มน้ำไม่ช่วยแก้ปัญหา ข้อ ค. การเจือจางนมทำให้ทารกได้รับสารอาหารและแคลอรี่ไม่เพียงพอ (Malnutrition) ข้อ ง. ห้ามทาแป้งฝุ่นที่ก้นที่กำลังถลอกแดง เพราะแป้งจะจับตัวเป็นก้อนหมักหมม ควรทาเป็น Zinc oxide ointment หรือครีมกันผื่นผ้าอ้อมแทน",
+                trick: "อุจจาระมีฟอง + กลิ่นเปรี้ยว + ก้นแดงถลอก = แพ้แลคโตส (Lactose intolerance) -> เปลี่ยนนมเป็นสูตร Lactose-free / ทายาเคลือบก้น (Zinc oxide)",
+                flip_trick: "ถ้าโจทย์บอกว่ามารดาเลี้ยงลูกด้วยนมแม่ (Breastfed) แต่อุจจาระมีลักษณะเปรี้ยวและเป็นฟอง อาจเกิดจาก 'มารดาให้นมสลับเต้าเร็วเกินไป' ทารกได้แต่น้ำนมส่วนหน้า (Foremilk) ที่มีแลคโตสสูง แต่ไม่ได้น้ำนมส่วนหลัง (Hindmilk) ที่มีไขมัน พยาบาลต้องแนะนำให้ทารกดูดให้เกลี้ยงเต้าทีละข้าง"
+            },
+            {
+                id: 35,
+                q: "ทารกแรกเกิดคลอดครบกำหนด พยาบาลตรวจช่องปากพบมีฟันขึ้นที่เหงือกล่างด้านหน้า 1 ซี่ (Neonatal teeth) ลองใช้นิ้วสัมผัสพบว่าฟันโยกคลอนได้ง่าย มารดามีแผนจะเลี้ยงลูกด้วยนมแม่ พยาบาลควรให้การดูแลและคำแนะนำอย่างไรจึงจะเหมาะสมและปลอดภัยต่อทารกมากที่สุด",
+                choices: [
+                    "อธิบายว่าเป็นฟันน้ำนมที่ขึ้นเร็ว ไม่ต้องทำอะไร ให้มารดาให้นมบุตรตามปกติ",
+                    "แนะนำมารดาใช้ผ้าสะอาดชุบน้ำเช็ดฟันซี่นั้นให้หลุดออกไปเองขณะทำความสะอาดช่องปาก",
+                    "ปรึกษากุมารแพทย์หรือทันตแพทย์เพื่อพิจารณาถอนฟันซี่นั้นออก ป้องกันการหลุดร่วงและสูดสำลักเข้าหลอดลม",
+                    "แนะนำให้มารดางดให้นมบุตรจากเต้า และเปลี่ยนไปใช้การบีบน้ำนมใส่ขวดป้อนแทนเพื่อป้องกันหัวนมเป็นแผล"
+                ],
+                ans: 3,
+                correct_exp: "ฟันที่ขึ้นตั้งแต่แรกเกิด (Natal/Neonatal teeth) มักเป็นฟันที่รากยังไม่แข็งแรง หากตรวจพบว่า 'โยกคลอนได้ (Loose)' ความเสี่ยงอันดับหนึ่งที่อันตรายถึงชีวิตคือ ฟันอาจหลุดลงไปอุดกั้นทางเดินหายใจ (Aspiration) ขณะทารกดูดนมหรือร้องไห้ ดังนั้นแนวทางปฏิบัติคือต้องรายงานแพทย์เพื่อปรึกษาทันตแพทย์ทำการถอนออก",
+                wrong_exp: "ข้อ ก. ปล่อยไว้เสี่ยงสูดสำลัก และอาจกัดหัวนมแม่เป็นแผล ข้อ ข. การพยายามเช็ดให้หลุดเองเสี่ยงที่ฟันจะหลุดลงคอทารก ข้อ ง. การงดนมแม่จากเต้าเป็นการแก้ปัญหาผิดจุด เมื่อถอนฟันเสร็จทารกสามารถดูดเต้าได้ตามปกติ",
+                trick: "ฟันเด็กแรกเกิด (Neonatal teeth) -> ถ้า 'โยก' = ถอนออก! (กลัวหลุดลงหลอดลม) / ถ้า 'แน่น' = ปล่อยไว้ (แต่ต้องสอนแม่ระวังหัวนมแตก)",
+                flip_trick: "หากตรวจพบจุดสีขาวๆ แข็งๆ ตามเหงือกหรือเพดานปากที่ไม่ใช่ฟัน เรียกว่า 'Epstein pearls' ซึ่งเป็นเพียงซีสต์ที่สะสมเคราติน ถือเป็นภาวะปกติ ไม่ต้องทำอะไร จะแตกและหายไปเอง"
+            },
+            {
+                id: 36,
+                q: "ทารกแรกเกิดน้ำหนัก 2,500 กรัม อายุ 4 ชั่วโมง พยาบาลวัดอุณหภูมิร่างกายทางรักแร้ได้ 35.8 องศาเซลเซียส (Subtemperature) ทารกมีอาการซึม ปลายมือปลายเท้าเขียว (Acrocyanosis) และหายใจเร็ว 62 ครั้ง/นาที กลไกทางสรีรวิทยาใดที่อธิบายความสัมพันธ์ของอาการทั้งหมดนี้ได้ถูกต้องที่สุด และพยาบาลควรทำสิ่งใดควบคู่ไปกับการให้ความอบอุ่น",
+                choices: [
+                    "ร่างกายพยายามสร้างความร้อนโดยการสั่น (Shivering) ทำให้ใช้พลังงานมาก ควรเจาะดูระดับแคลเซียมในเลือด",
+                    "ร่างกายสลายไขมันสีน้ำตาล (Brown fat) เพื่อสร้างความร้อน ทำให้เพิ่มการใช้ออกซิเจนและกลูโคส ควรเจาะประเมินระดับน้ำตาลในเลือด (CBG)",
+                    "ร่างกายหลอดเลือดหดตัวรุนแรง ทำให้หัวใจทำงานหนัก ควรเตรียมเครื่องกระตุกไฟฟ้าหัวใจ (Defibrillator)",
+                    "ร่างกายเกิดภาวะเลือดเป็นด่าง (Alkalosis) จากการหายใจเร็ว ควรครอบถุงกระดาษที่จมูกและปากทารก"
+                ],
+                ans: 2,
+                correct_exp: "ทารกแรกเกิดไม่มีกลไกการสั่น (Non-shivering thermogenesis) เมื่ออุณหภูมิกายต่ำ (Hypothermia/Cold stress) ทารกจะสลายไขมันสีน้ำตาล (Brown fat) เพื่อสร้างความร้อน กระบวนการนี้ต้องใช้ออกซิเจนและกลูโคสจำนวนมาก จึงทำให้ทารกหายใจเร็วหอบ (เพื่อเอา O2 เข้าไป) และดึงน้ำตาลไปใช้จนเกิด 'ภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia)' ดังนั้น เมื่อเจอทารกตัวเย็น สิ่งที่ต้องทำทันทีคือ 1. ให้ความอบอุ่น (Radiant warmer/Skin-to-skin) 2. เจาะน้ำตาล (CBG) และ 3. ประเมินการหายใจ",
+                wrong_exp: "ข้อ ก. ทารกแรกเกิดสั่น (Shivering) ไม่ได้ ข้อ ค. หลอดเลือดหดตัวจริงทำให้มือเท้าเขียว แต่ไม่ถึงขั้นต้องใช้ Defibrillator ซึ่งเกินความจำเป็น ข้อ ง. การสลาย Brown fat จะทำให้เกิดกรดไขมัน ร่างกายจะเป็น 'กรด (Acidosis)' ไม่ใช่ด่าง",
+                trick: "เด็กตัวเย็น (Cold stress) -> 'หอบ (ใช้ O2) + น้ำตาลต่ำ (ใช้ Glucose) + เลือดเป็นกรด (Acidosis)' -> เจอตัวเย็น ต้องเจาะน้ำตาลควบคู่เสมอ!",
+                flip_trick: "บริเวณที่มีไขมันสีน้ำตาล (Brown fat) สะสมมากที่สุดในทารกคือ บริเวณระหว่างกระดูกสะบัก (Interscapular), รอบคอ, รอบไต, และหลังกระดูกสันอก"
+            },
+            {
+                id: 37,
+                q: "ในการตรวจร่างกายทารกแรกเกิดเพศชายคลอดครบกำหนด พยาบาลคลำถุงอัณฑะ (Scrotum) พบว่าถุงอัณฑะด้านขวาแบนราบและคลำไม่พบลูกอัณฑะ (Undescended testis) ส่วนด้านซ้ายคลำพบลูกอัณฑะอยู่ในถุงตามปกติ มารดากังวลว่าบุตรจะเป็นหมัน การให้ข้อมูลของพยาบาลในข้อใดเหมาะสมที่สุด",
+                choices: [
+                    "อธิบายว่าเป็นความผิดปกติที่อันตราย ต้องส่งปรึกษาศัลยแพทย์เพื่อผ่าตัดนำลูกอัณฑะลงมาภายในสัปดาห์แรกเกิด",
+                    "อธิบายว่าภาวะนี้พบบ่อยในเด็กผู้ชาย แนะนำให้มารดาใช้นิ้วรีดลูกอัณฑะจากขาหนีบลงมาที่ถุงอัณฑะบ่อยๆ ขณะอาบน้ำ",
+                    "อธิบายว่าลูกอัณฑะอาจยังเคลื่อนลงมาไม่สุด ส่วนใหญ่จะเคลื่อนลงมาเองได้ภายในอายุ 6 เดือน ควรติดตามอาการต่อเนื่อง",
+                    "อธิบายว่าทารกจะเป็นหมันที่อัณฑะข้างขวา แต่ข้างซ้ายยังทำงานได้ปกติ จึงไม่ต้องกังวลเรื่องการมีบุตรในอนาคต"
+                ],
+                ans: 3,
+                correct_exp: "ภาวะอัณฑะไม่ลงถุง (Undescended testes หรือ Cryptorchidism) สามารถพบได้ในทารกแรกเกิด (โดยเฉพาะเด็กคลอดก่อนกำหนด) แนวทางปฏิบัติคือไม่ต้องรีบร้อนทำอะไร เพราะส่วนใหญ่อัณฑะจะสามารถเคลื่อนลงมาในถุงได้เองตามธรรมชาติภายในอายุ 6 เดือน พยาบาลควรให้อธิบายคลายความกังวลและแนะนำให้ติดตามอาการเมื่อพาเด็กมาฉีดวัคซีน",
+                wrong_exp: "ข้อ ก. ยังไม่จำเป็นต้องรีบผ่าตัดในสัปดาห์แรก (มักพิจารณาผ่าตัด Orchiopexy หากอายุเกิน 6-12 เดือนแล้วยังไม่ลง) ข้อ ข. ห้ามรีดหรือพยายามดึงลูกอัณฑะลงมาเองเด็ดขาด เพราะอาจทำให้เส้นเลือดฉีกขาดและอัณฑะขาดเลือด ข้อ ง. การบอกว่าจะเป็นหมันเร็วเกินไปและสร้างความตระหนกโดยไม่จำเป็น",
+                trick: "อัณฑะไม่ลงถุง (Undescended testes) -> 'รอได้ถึง 6 เดือน (มักลงมาเอง)' -> 'ห้ามบีบ ห้ามรีด ห้ามคลึง!'",
+                flip_trick: "หากปล่อยทิ้งไว้จนเด็กโตแล้วอัณฑะยังอยู่ในช่องท้อง อุณหภูมิในร่างกายที่สูงกว่าถุงอัณฑะจะทำลายการสร้างอสุจิ (ทำให้เป็นหมัน) และเพิ่มความเสี่ยงในการเป็น 'มะเร็งอัณฑะ (Testicular cancer)' อย่างมาก"
+            },
+            {
+                id: 38,
+                q: "ทารกแรกเกิดมีภาวะปากแหว่งเพดานโหว่ (Cleft lip and palate) มารดากำลังจะเริ่มป้อนนมผสมให้ทารกเป็นครั้งแรก พยาบาลควรสอนเทคนิคการป้อนนมในข้อใดเพื่อป้องกันภาวะแทรกซ้อนที่สำคัญที่สุด",
+                choices: [
+                    "จัดให้ทารกนอนหงายราบ (Supine position) ขณะป้อนนม เพื่อให้นมไหลลงกระเพาะได้เร็วขึ้น",
+                    "ใช้จุกนมแบบรูเล็กพิเศษ เพื่อชะลอการไหลของน้ำนม ป้องกันการสำลัก",
+                    "จัดให้ทารกอยู่ในท่านั่งศีรษะสูง 45-60 องศา สอดจุกนมแบบกากบาท (Cross-cut) และจับให้จุกนมสัมผัสบริเวณกระพุ้งแก้มด้านที่ปกติ",
+                    "ป้อนนมอย่างต่อเนื่องรวดเดียวจนหมดขวด เพื่อลดปริมาณอากาศที่ทารกจะกลืนเข้าไป"
+                ],
+                ans: 3,
+                correct_exp: "ทารก Cleft lip/palate มีปัญหา Sucking defect คือไม่สามารถสร้างแรงดันสูญญากาศในช่องปากเพื่อดูดนมได้ การพยาบาลที่สำคัญที่สุดคือป้องกันการสำลัก (Aspiration) เข้าปอดหรือขึ้นจมูก ต้องจัดให้อยู่ในท่า 'นั่งหัวสูง (Upright position)' เสมอ ใช้จุกนมแบบกากบาท (Cross-cut/Cleft palate nipple) ที่น้ำนมจะไหลเมื่อเด็กออกแรงกัดหรือแม่บีบขวดช่วย และควรเบี่ยงจุกนมไปทางกระพุ้งแก้มด้านที่เพดานปากปกติเพื่อลดการสำลักขึ้นจมูก",
+                wrong_exp: "ข้อ ก. การนอนหงายราบจะทำให้นมไหลย้อนขึ้นจมูก (Nasal regurgitation) และสำลักลงปอด ข้อ ข. จุกนมรูเล็กทารกจะดูดไม่ออกเพราะไม่มีแรงสูบ ต้องใช้แบบ Cross-cut หรือขวดบีบได้ ข้อ ง. ต้องหยุดให้ทารกพักเรอ (Burp) บ่อยๆ ทุกๆ 15-30 ml เพราะเด็กจะกลืนลมเข้าไปมากขณะกิน",
+                trick: "ปากแหว่งเพดานโหว่ -> 'นั่งหัวสูง (45-60°) + ใช้จุกกากบาท (Cross-cut) + พักเรอบ่อยๆ' ป้องกันน้ำนมออกจมูก/สำลักลงปอด",
+                flip_trick: "สำหรับการผ่าตัดแก้ไข (Rule of Ten): ปากแหว่ง (Cleft lip) มักผ่าตอนอายุ 3 เดือน (นน. 10 ปอนด์, Hb 10) ส่วนเพดานโหว่ (Cleft palate) มักรอผ่าตอนอายุ 9-18 เดือน เพื่อให้โครงสร้างเพดานขยายเต็มที่ก่อนเด็กจะเริ่มพูด"
+            },
+            {
+                id: 39,
+                q: "มารดาทารกแรกเกิดอายุ 3 วัน สอบถามพยาบาลเกี่ยวกับการทำความสะอาดสายสะดือทารก (Cord care) ขณะอยู่บ้าน เนื่องจากสังเกตเห็นว่าโคนสะดือเริ่มแห้งแต่ยังมีคราบเหนียวเล็กน้อย คำแนะนำในข้อใดถูกต้องและเป็นไปตามหลักการพยาบาลมากที่สุด",
+                choices: [
+                    "เช็ดทำความสะอาดสายสะดือด้วยแอลกอฮอล์ 70% หรือน้ำต้มสุกที่เย็นแล้ว โดยเช็ดจากปลายสายสะดือวนลงมาที่โคนสายสะดือ",
+                    "เช็ดทำความสะอาดด้วยแอลกอฮอล์ 70% หรือน้ำสะอาด โดยเริ่มเช็ดจากโคนสายสะดือ (บริเวณที่ติดกับหน้าท้อง) วนขึ้นไปหาปลายสายสะดือ",
+                    "โรยแป้งฝุ่นบางๆ ที่โคนสะดือหลังอาบน้ำเสร็จ เพื่อช่วยดูดซับความชื้นและทำให้สะดือหลุดเร็วขึ้น",
+                    "พับขอบผ้าอ้อม (Diaper) ปิดทับสายสะดือไว้ เพื่อป้องกันการเสียดสีกับเสื้อผ้าจนเลือดออก"
+                ],
+                ans: 2,
+                correct_exp: "หลักการทำความสะอาด (Aseptic technique) ต้องเช็ดจากบริเวณที่สกปรกน้อยไปสกปรกมาก บริเวณโคนสะดือ (รอยต่อกับหน้าท้อง) เป็นจุดที่เชื้อโรคชอบหมักหมมและชื้นที่สุด จึงต้องใช้สำลีชุบแอลกอฮอล์ 70% (หรือน้ำสะอาดตามนโยบายโรงพยาบาล/WHO) เช็ดซอกโคนสะดือให้สะอาดก่อน แล้วจึงเปลี่ยนสำลีก้อนใหม่เช็ดรูดขึ้นไปที่ปลายสายสะดือ (Base to Tip)",
+                wrong_exp: "ข้อ ก. ทิศทางการเช็ดผิด การเช็ดจากปลายลงโคนจะนำเชื้อโรคลงมาสู่หน้าท้องทารก ข้อ ค. ห้ามโรยแป้งฝุ่นเด็ดขาด เพราะแป้งจะจับตัวกับความชื้นกลายเป็นก้อนเพาะเชื้อแบคทีเรีย ทำให้สะดืออักเสบติดเชื้อ (Omphalitis) ข้อ ง. ต้องพับขอบผ้าอ้อม 'ไว้ใต้สายสะดือ (Fold diaper below the cord)' เพื่อให้สะดือสัมผัสอากาศ แห้งไว และป้องกันอุจจาระ/ปัสสาวะเลอะสายสะดือ",
+                trick: "เช็ดสะดือ = 'โคน ไป ปลาย (Base to tip)' + 'พับแพมเพิสไว้ใต้สะดือ (ให้สะดือโผล่รับลม)'",
+                flip_trick: "สายสะดือปกติจะมีเส้นเลือด 3 เส้น (2 Artery, 1 Vein) หากตอนแรกเกิดตรวจพบแค่ 2 เส้น (Single Umbilical Artery) ต้องเฝ้าระวังความผิดปกติของ 'ระบบทางเดินปัสสาวะและไต (Renal anomalies)' เป็นพิเศษ"
+            },
+            {
+                id: 40,
+                q: "ทารกแรกเกิดอายุ 2 ชั่วโมง คลอดปกติทางช่องคลอดมารดามีประวัติน้ำเดินก่อนคลอด (PROM) 18 ชั่วโมง พยาบาลประเมินสัญญาณชีพทารกพบ: T 37.8°C, PR 165 bpm, RR 70 ครั้ง/นาที ทารกมีอาการปีกจมูกบาน (Nasal flaring) อกนุ่ม (Retraction) และมีเสียงครางขณะหายใจออก (Grunting) การวิเคราะห์ข้อมูลและการพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    "ทารกกำลังปรับตัวตามปกติ (Transient Tachypnea of Newborn: TTNB) ควรดูแลให้ออกซิเจนทาง Cannula และสังเกตอาการต่อ",
+                    "ทารกมีภาวะทางเดินหายใจถูกอุดกั้นจากเมือกสลเด ควรดูดเสมหะ (Suction) ทางปากและจมูกอย่างลึกทันที",
+                    "ทารกมีสัญญาณของการติดเชื้อในกระแสเลือด (Neonatal Sepsis) ต้องรายงานแพทย์ด่วนเพื่อเตรียมเจาะเลือดเพาะเชื้อและให้ยาปฏิชีวนะ",
+                    "ทารกมีภาวะหัวใจวายแต่กำเนิด ควรจัดให้นอนศีรษะสูงและเตรียมยาดิจิทัลลิส (Digitalis)"
+                ],
+                ans: 3,
+                correct_exp: "ทารกรายนี้มีอาการของภาวะหายใจลำบาก (Respiratory distress: หายใจ >60 ครั้ง/นาที, ปีกจมูกบาน, อกนุ่ม, เสียง Grunting) ร่วมกับ 'มารดามีประวัติน้ำเดินก่อนคลอดนานเกิน 18 ชั่วโมง (PROM >18 hrs)' และทารกมีไข้ (T 37.8°C) หัวใจเต้นเร็ว สิ่งเหล่านี้เป็น Classic sign ของ การติดเชื้อในทารกแรกเกิด (Neonatal Sepsis / Pneumonia) พยาบาลต้องรายงานแพทย์ทันทีเพื่อส่งตรวจ Septic workup และเริ่มยาปฏิชีวนะให้เร็วที่สุด",
+                wrong_exp: "ข้อ ก. TTNB (น้ำคร่ำคั่งในปอด) มักพบในเด็กผ่าคลอด (C/S) และไม่ควรมีไข้สูง หรือประวัติน้ำเดินนาน ข้อ ข. การ Suction ลึกๆ (Deep suction) จะกระตุ้น Vagal reflex ทำให้เด็กหัวใจเต้นช้าและหยุดหายใจได้ และไม่ได้แก้ปัญหาเรื่องติดเชื้อ ข้อ ง. ไม่มีข้อมูลสนับสนุนภาวะหัวใจวาย (เช่น ตับโต เสียง murmur)",
+                trick: "แม่น้ำเดิน > 18 ชม. + ลูกหายใจหอบ/มีไข้/หรืออุณหภูมิต่ำ = ติดเชื้อ (Sepsis) ชัวร์! -> รีบรายงานหมอ เจาะเลือด (Hemoculture) และให้ ATB ภายใน 1 ชม.",
+                flip_trick: "ในทารกแรกเกิด อาการแรกเริ่มของการติดเชื้อ (Sepsis) มักไม่ได้มาด้วย 'ไข้สูง' เสมอไป บ่อยครั้งทารกจะมาด้วยอาการ 'อุณหภูมิกายต่ำ (Hypothermia), ซึม, ไม่ดูดนม, และหยุดหายใจ (Apnea)'"
+            }
+        ];
+
+        let questions = [];
+        let currentIndex = 0;
+        let answeredState = [];
+        let timerInterval = null;
+        let totalSeconds = 0;
+        let isReviewMode = false;
+
+        function startQuiz() {
+            questions = [...allQuestions].sort(() => Math.random() - 0.5);
+            answeredState = new Array(questions.length).fill(null);
+            isReviewMode = false;
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "คำถาม";
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => { totalSeconds++; updateTimerDisplay(); }, 1000);
+            
+            currentIndex = 0;
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = min + ":" + sec;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.q;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            const prefixes = ['ก.', 'ข.', 'ค.', 'ง.'];
+            q.choices.forEach((cText, i) => {
+                const choiceId = i + 1;
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-2xl p-4 text-left group relative shadow-sm hover:border-purple-400 flex items-start gap-3 transition-all active:scale-[0.98]';
+                
+                const isCorrect = (q.ans === choiceId);
+                
+                if (isReviewMode) {
+                    btn.disabled = true;
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else if (choiceId === userAns) {
+                        btn.classList.add('wrong');
+                    } else {
+                        btn.classList.add('opacity-50');
+                    }
+                    
+                    let markClass = isCorrect ? 'correct-mark' : (userAns === choiceId ? 'wrong-mark' : '');
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                } else {
+                    if (userAns === choiceId) {
+                        btn.classList.add('selected-choice');
+                    }
+                    btn.onclick = () => { answeredState[index] = choiceId; renderQuestion(index); };
+                    
+                    let markClass = userAns === choiceId ? 'selected-choice-mark' : '';
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                }
+                
+                container.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                expBox.classList.remove('hidden');
+                
+                let expHtml = '<div class="space-y-4">' +
+                              '<div class="bg-purple-50/80 p-4 rounded-xl border border-purple-200 mb-2">' +
+                              '<span class="font-bold text-purple-800 text-base">เฉลย: ' + prefixes[q.ans-1] + ' ' + q.choices[q.ans-1] + '</span>' +
+                              '</div>';
+
+                if (q.correct_exp) {
+                    expHtml += '<div class="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200">' +
+                               '<div class="font-bold text-emerald-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> เหตุผลที่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.correct_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.wrong_exp) {
+                    expHtml += '<div class="bg-red-50/80 p-3.5 rounded-xl border border-red-200">' +
+                               '<div class="font-bold text-red-600 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> เหตุผลข้ออื่นที่ไม่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.wrong_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.trick) {
+                    expHtml += '<div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200 shadow-sm">' +
+                               '<div class="font-bold text-amber-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 💡 ทริคจำ' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.trick + '</p>' +
+                               '</div>';
+                }
+
+                if (q.flip_trick) {
+                    expHtml += '<div class="bg-purple-50/80 p-3.5 rounded-xl border border-purple-200 shadow-sm">' +
+                               '<div class="font-bold text-purple-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> 🔄 ทริคจำหากโจทย์พลิกแพลง' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.flip_trick + '</p>' +
+                               '</div>';
+                }
+
+                expHtml += '</div>';
+                document.getElementById('explanation-content').innerHTML = expHtml;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            if (index === questions.length - 1) {
+                if(isReviewMode) {
+                    nextText.innerText = "สรุปผล";
+                    nextBtn.onclick = () => {
+                        document.getElementById('question-view').classList.add('hidden');
+                        document.getElementById('result-screen').classList.remove('hidden');
+                    };
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-700 shadow-md flex items-center justify-center gap-2";
+                } else {
+                    nextText.innerText = "ส่งข้อสอบ";
+                    nextBtn.onclick = finishQuiz;
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-orange-500 text-white font-bold hover:bg-orange-600 shadow-md flex items-center justify-center gap-2";
+                }
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-700 shadow-md flex items-center justify-center gap-2";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            const unanswered = answeredState.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if(!confirm("คุณยังไม่ได้ตอบคำถามอีก " + unanswered + " ข้อ ยืนยันที่จะส่งข้อสอบหรือไม่?")) return;
+            }
+
+            clearInterval(timerInterval);
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].ans) score++; });
+            
+            const percent = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('result-score').innerText = score + " / " + questions.length;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = percent + "%";
+
+            const resultImg = document.getElementById('result-image');
+            const resultTitle = document.getElementById('result-title');
+            
+            if (percent >= 60) {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczPLGnh70tcB9zQnFe8i3oi8EtgYdBZX-5hMHKcPAZ_l_1S4cj0Nn3dKiqIV9iP-yeOzQbjlNN4wXlf2xf8GWTcWnrvCzQbLsyGNjTcikYW5BbOUHuiFsMvjL2q0i2_i5og9CylvBeCNFm9IyvNrqwsPhg=w628-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "ยินดีด้วย! คุณสอบผ่าน";
+                resultTitle.className = "text-2xl font-bold text-emerald-600 tracking-tight text-center";
+            } else {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczNpQOH5YWD9gm-eMDWYH8msCzYqz-R3x-s5UGikgHX25MBmzjkzoilkRN7U-35UPX2aIZCUIasWoSTaOxSEUBKaAn9n5pzezFVZnnIjRLIfuI57__YsoHpKTR8oofpoDa2HAU225AzncggyKdvZwfit3Q=w923-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "พยายามใหม่อีกนิดนะ!";
+                resultTitle.className = "text-2xl font-bold text-orange-500 tracking-tight text-center";
+            }
+        }
+
+        function viewReview() {
+            isReviewMode = true;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "ตรวจสอบคำตอบและคำอธิบาย";
+            currentIndex = 0; 
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function updateJumpSelect() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '<option value="">-- ข้ามไปยังข้อ --</option>';
+            questions.forEach((q, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                let status = "";
+                if(isReviewMode) {
+                    status = answeredState[i] === q.ans ? "✅ " : "❌ ";
+                } else {
+                    status = answeredState[i] !== null ? "✓ " : "⏳ ";
+                }
+                opt.innerText = status + "ข้อ " + (i+1) + ": " + q.q.substring(0, 30) + "...";
+                select.appendChild(opt);
+            });
+        }
+
+        document.getElementById('display-total-q').innerText = "จำนวน " + allQuestions.length + " ข้อ";
+        document.getElementById('total-q').innerText = allQuestions.length;
+    </script>
+</body>
+</html>
